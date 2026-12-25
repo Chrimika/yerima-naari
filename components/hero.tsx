@@ -1,151 +1,109 @@
 import Image from "next/image";
-import { ArrowRight, BookOpen, MapPin, Quote } from "lucide-react";
-import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
-import {
-  TIKTOK_FOLLOWERS,
-  TIKTOK_HANDLE,
-  TIKTOK_LIKES,
-  TIKTOK_URL,
-  WHATSAPP_GROUP_URL,
-} from "@/lib/contact";
-import monogram from "@/public/brand/monogram.png";
-import monogramLight from "@/public/brand/monogram-light.png";
+import { BookOpen } from "lucide-react";
+import { Swoosh, WovenStrip, WovenStripVertical } from "@/components/art";
+import { TikTokIcon } from "@/components/icons";
+import { Cta, GroupButton } from "@/components/ui";
+import { TIKTOK_FOLLOWERS, TIKTOK_HANDLE, TIKTOK_LIKES, TIKTOK_URL } from "@/lib/contact";
+import { PHOTOS } from "@/lib/photos";
 
+const delay = (s: number) => ({ "--delay": `${s}s` }) as React.CSSProperties;
+
+/** First screen: the photo of a mother drawing water, the promise, the two actions. */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Big faded monogram, like the letterhead and the sweater of the brand guide. */}
-      <Image
-        src={monogram}
-        alt=""
-        aria-hidden
-        loading="eager"
-        className="pointer-events-none select-none absolute -right-28 -top-6 w-[560px] max-w-none opacity-[0.07] hidden md:block"
-      />
+    <section className="relative isolate bg-night text-white">
+      <div className="lg:grid lg:min-h-[min(100svh,58rem)] lg:grid-cols-[1.12fr_0.88fr]">
+        {/* Photo: on top on phones, right half on computers. */}
+        <div className="relative h-[56svh] max-h-[36rem] min-h-[22rem] lg:order-2 lg:h-auto lg:max-h-none">
+          <Image
+            src={PHOTOS.puits.src}
+            alt={PHOTOS.puits.alt}
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            placeholder="blur"
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover object-[50%_20%] lg:object-[50%_30%]"
+          />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-night via-night/65 to-transparent lg:hidden" />
+          <WovenStripVertical id="woven-seam" className="absolute inset-y-0 left-0 hidden lg:block" />
+          <Quote className="rise absolute bottom-12 -left-14 hidden w-[20rem] lg:block xl:-left-20 xl:w-[22rem]" />
+        </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-8 sm:pt-14 pb-20 sm:pb-24 grid lg:grid-cols-[1.22fr_0.78fr] gap-14 lg:gap-12 items-center">
-        <div>
-          <span className="pill bg-white border border-line text-ink/80 shadow-sm">
-            <MapPin className="w-4 h-4 text-orange" />
-            Grand Nord Cameroun · Fulfulde de Garoua
-          </span>
-
-          <h1 className="mt-6 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight">
-            La pauvreté n&apos;est pas{" "}
-            <span className="text-orange-grad">une fatalité.</span>
+        <div className="relative z-10 -mt-28 flex flex-col justify-center px-5 pb-14 sm:px-8 lg:order-1 lg:mt-0 lg:pb-20 lg:pl-[max(2rem,calc((100vw-77.5rem)/2+2rem))] lg:pr-24 lg:pt-32 lg:weave-bg">
+          <h1 className="rise text-[clamp(3.1rem,1rem+8vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.035em] lg:text-[clamp(3.6rem,0.5rem+5vw,6rem)]">
+            La pauvreté n&apos;est pas une{" "}
+            <span className="relative inline-block text-orange-light">
+              fatalité.
+              <Swoosh className="absolute -bottom-[0.18em] left-0 h-[0.3em] w-full" />
+            </span>
           </h1>
 
-          <p className="mt-6 text-lg sm:text-xl text-muted leading-relaxed max-w-xl">
+          <p className="rise mt-6 max-w-[33rem] sm:mt-8 text-[1.05rem] leading-relaxed text-white/75 sm:text-xl" style={delay(0.1)}>
             Yérima Na&apos;ari transmet, en Fulfulde, les clés du{" "}
-            <strong className="text-ink font-semibold">développement personnel</strong>, de l&apos;
-            <strong className="text-ink font-semibold">éducation financière</strong> et de l&apos;
-            <strong className="text-ink font-semibold">entrepreneuriat</strong>. Pour une jeunesse
-            du Grand Nord consciente, instruite et autonome.
+            <strong className="font-semibold text-white">développement personnel</strong>, de l&apos;
+            <strong className="font-semibold text-white">éducation financière</strong> et de l&apos;
+            <strong className="font-semibold text-white">entrepreneuriat</strong>, pour une jeunesse du
+            Grand Nord consciente, instruite et autonome.
           </p>
 
-          <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-            <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-              Rejoindre le groupe WhatsApp
-            </a>
-            <a href="#ebooks" className="btn btn-ghost">
-              Découvrir les e-books
-              <ArrowRight className="w-4 h-4" />
-            </a>
+          <div className="rise mt-7 flex flex-col sm:mt-9 gap-4 sm:w-[22rem]" style={delay(0.18)}>
+            <GroupButton className="w-full" />
+            <Cta
+              href="#ebooks"
+              tone="glass"
+              icon={<BookOpen />}
+              title="Découvrir les e-books"
+              sub="Le premier arrive bientôt"
+              className="w-full"
+            />
           </div>
 
           <a
             href={TIKTOK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-4 group"
+            aria-label={`Sur TikTok ${TIKTOK_HANDLE} : ${TIKTOK_FOLLOWERS} abonnés, ${TIKTOK_LIKES} mentions j'aime`}
+            className="rise group mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 self-start text-sm text-white/60 max-[359px]:gap-x-2.5 max-[359px]:text-xs"
+            style={delay(0.26)}
           >
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-ink text-white transition-transform group-hover:scale-105">
-              <TikTokIcon className="w-5 h-5" />
+            <span className="grid h-11 w-11 max-[359px]:h-9 max-[359px]:w-9 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-colors group-hover:border-orange-light group-hover:bg-orange">
+              <TikTokIcon className="h-4 w-4" />
             </span>
-            <span className="text-sm leading-snug">
-              <span className="block text-ink">
-                <strong className="font-display text-xl font-bold">{TIKTOK_FOLLOWERS}</strong>{" "}
-                abonnés ·{" "}
-                <strong className="font-display text-xl font-bold">{TIKTOK_LIKES}</strong> j&apos;aime
-              </span>
-              <span className="text-muted group-hover:text-orange transition-colors">
-                sur TikTok {TIKTOK_HANDLE}
-              </span>
+            <span>
+              <strong className="font-display text-xl font-bold text-white max-[359px]:text-base">{TIKTOK_FOLLOWERS}</strong> abonnés
+            </span>
+            <span aria-hidden className="h-5 w-px bg-white/20" />
+            <span>
+              <strong className="font-display text-xl font-bold text-white max-[359px]:text-base">{TIKTOK_LIKES}</strong> j&apos;aime
             </span>
           </a>
-        </div>
 
-        <HeroVisual />
+          <Quote className="mt-10 max-w-md lg:hidden" />
+        </div>
       </div>
+
+      <WovenStrip id="woven-hero" />
     </section>
   );
 }
 
-function HeroVisual() {
+/** Yérima's own words, in Fulfulde first. */
+function Quote({ className = "" }: { className?: string }) {
   return (
-    <div className="relative mx-auto w-full max-w-[420px] lg:mr-0">
-      <div className="relative min-h-[30rem] lg:min-h-[33rem] rounded-[2.25rem] bg-teal-grad text-white p-8 pb-16 sm:p-10 sm:pb-16 flex flex-col justify-between overflow-hidden shadow-[0_40px_80px_-30px_rgb(11_63_79/0.65)]">
-        {/* Orange curve with a white thread, taken from the business card. */}
-        <svg
-          viewBox="0 0 200 500"
-          preserveAspectRatio="none"
-          className="absolute right-0 top-0 h-full w-[30%]"
-          aria-hidden
-        >
-          <defs>
-            <linearGradient id="hero-band" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="var(--orange-light)" />
-              <stop offset="1" stopColor="var(--orange)" />
-            </linearGradient>
-          </defs>
-          <path d="M118 0 C -12 170, -12 330, 118 500" stroke="#fff" strokeWidth="3" fill="none" opacity="0.85" />
-          <path d="M150 0 C 20 170, 20 330, 150 500 L200 500 C 70 330, 70 170, 200 0 Z" fill="url(#hero-band)" />
-        </svg>
-
-        <Image src={monogramLight} alt="" aria-hidden className="relative w-24 sm:w-28 h-auto" priority />
-
-        <figure className="relative pr-[24%]">
-          <Quote className="w-8 h-8 text-orange-light" aria-hidden />
-          <blockquote>
-            <p lang="ff" className="mt-3 font-display text-[1.5rem] sm:text-[1.65rem] font-semibold leading-[1.18]">
-              Tokkam, mi hollétée noy a wourtirta talakaakou.
-            </p>
-          </blockquote>
-          <figcaption className="mt-4 text-sm text-white/75 leading-relaxed">
-            « Suivez-moi, je vous montre comment sortir de la pauvreté. »
-            <span className="block mt-1 font-semibold text-white">Yérima Na&apos;ari</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="float absolute -right-3 sm:-right-8 top-10 card !rounded-2xl px-4 py-3 flex items-center gap-3">
-        <span className="grid place-items-center w-10 h-10 rounded-xl bg-sand text-orange">
-          <BookOpen className="w-5 h-5" />
-        </span>
-        <span className="leading-tight">
-          <span className="block text-xs text-muted">Premier e-book</span>
-          <span className="block text-sm font-bold">Bientôt disponible</span>
-        </span>
-      </div>
-
-      <div
-        className="float absolute right-4 sm:right-8 -bottom-7 card !rounded-2xl px-4 py-3 flex items-center gap-3"
-        style={{ animationDelay: "-3s" }}
-      >
-        <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#25D366] text-white">
-          <WhatsAppIcon className="w-5 h-5" />
-        </span>
-        <span className="leading-tight">
-          <span className="block text-xs text-muted">Communauté</span>
-          <span className="block text-sm font-bold">Gratuite, sur WhatsApp</span>
-        </span>
-      </div>
-    </div>
+    <figure className={`rounded-[1.5rem] border-t-4 border-orange-light bg-cream p-5 text-ink shadow-[0_30px_50px_-24px_rgb(0_0_0/0.65)] sm:p-6 ${className}`}>
+      <blockquote>
+        <p lang="ff" className="font-display text-[1.3rem] font-semibold leading-[1.22]">
+          Tokkam, mi hollétée noy a wourtirta talakaakou.
+        </p>
+      </blockquote>
+      <p className="mt-2.5 text-[0.85rem] leading-relaxed text-muted">
+        Suivez-moi, je vous montre comment sortir de la pauvreté.
+      </p>
+      <figcaption className="mt-3 flex items-center gap-2 text-xs font-bold text-orange">
+        <span className="h-px w-6 bg-orange" />
+        Yérima Na&apos;ari
+      </figcaption>
+    </figure>
   );
 }

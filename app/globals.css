@@ -6,6 +6,9 @@
  * - Turquoise       : RVB 37, 136, 153 (#258899), dégradé vers #105D73
  * - Orange clair    : fond des variantes claires (#F6E6CF)
  * - Police principale Futura (ici Jost, son équivalent libre), secondaire Montserrat
+ *
+ * Motifs repris de la charte : grands numéros de section, mots en contour,
+ * courbe orange à filet blanc (carte de visite), trois biais (enveloppe).
  */
 :root {
   --ink: #14233a;
@@ -14,10 +17,11 @@
   --sand: #f6e6cf;
   --orange: #b35c17;
   --orange-light: #dd7d0c;
-  --orange-deep: #96490f;
+  --orange-deep: #8f460d;
   --teal: #258899;
   --teal-dark: #105d73;
   --teal-deep: #0b3f4f;
+  --night: #072c38;
   --line: rgb(20 35 58 / 0.1);
 }
 
@@ -32,174 +36,153 @@
   --color-teal: var(--teal);
   --color-teal-dark: var(--teal-dark);
   --color-teal-deep: var(--teal-deep);
+  --color-night: var(--night);
   --color-line: var(--line);
   --font-display: var(--font-jost);
   --font-sans: var(--font-montserrat);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-jost), system-ui, sans-serif;
-  text-wrap: balance;
-}
-
-::selection {
-  background: var(--orange-light);
-  color: #fff;
-}
-
-/* ---------- Brand gradients (taken from the logo) ---------- */
-
-@utility bg-orange-grad {
-  background-image: linear-gradient(180deg, var(--orange-light) 0%, var(--orange) 100%);
-}
-
-@utility bg-teal-grad {
-  background-image: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 55%, var(--teal-deep) 100%);
-}
-
-@utility text-orange-grad {
-  background-image: linear-gradient(180deg, var(--orange-light) 10%, var(--orange) 90%);
-  background-clip: text;
-  color: transparent;
-}
-
-@utility text-teal-grad {
-  background-image: linear-gradient(180deg, var(--teal) 10%, var(--teal-dark) 90%);
-  background-clip: text;
-  color: transparent;
-}
-
-/* ---------- Building blocks ---------- */
-
-/* Small label above a section title. */
-@utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--orange);
-  &::before {
-    content: "";
-    width: 1.75rem;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-@utility pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-@utility card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 1.75rem;
-  box-shadow:
-    0 1px 2px rgb(20 35 58 / 0.04),
-    0 12px 32px -12px rgb(20 35 58 / 0.12);
-}
-
-/* Lifts a little on hover, sinks on press (same feel as X-Gen, calmer). */
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-size: 0.975rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition:
-    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.25s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
-  cursor: pointer;
-  user-select: none;
-  &:hover {
-    transform: translateY(-2px);
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
-  &:active {
-    transform: translateY(1px);
-    transition-duration: 0.08s;
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-jost), system-ui, sans-serif;
+    text-wrap: balance;
   }
-  &:focus-visible {
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--orange-light);
+    color: #fff;
+  }
+
+  :focus-visible {
     outline: 3px solid var(--orange-light);
     outline-offset: 3px;
   }
 }
 
-@utility btn-primary {
-  color: #fff;
-  background-color: var(--orange);
-  background-image: linear-gradient(180deg, #c5680f 0%, var(--orange) 100%);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.25) inset,
-    0 10px 24px -8px rgb(179 92 23 / 0.55);
-  &:hover {
-    background-image: linear-gradient(180deg, var(--orange) 0%, var(--orange-deep) 100%);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.25) inset,
-      0 14px 30px -8px rgb(179 92 23 / 0.6);
+/* ---------- Layout ---------- */
+
+@utility shell {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
   }
 }
 
-@utility btn-ghost {
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 18px -10px rgb(20 35 58 / 0.25);
-  &:hover {
-    border-color: rgb(20 35 58 / 0.25);
-  }
+/* Anchor targets stay clear of the floating header. */
+@utility anchor {
+  scroll-margin-top: 5.5rem;
 }
 
-@utility btn-light {
-  color: var(--teal-deep);
-  background: #fff;
-  box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.35);
+/* ---------- Type ---------- */
+
+@utility display-xl {
+  font-size: clamp(3rem, 1.1rem + 7.6vw, 6.25rem);
+  line-height: 0.97;
+  letter-spacing: -0.035em;
 }
 
-@utility btn-outline-light {
-  color: #fff;
-  border: 1.5px solid rgb(255 255 255 / 0.45);
-  &:hover {
-    background: rgb(255 255 255 / 0.1);
-    border-color: #fff;
-  }
+@utility display-lg {
+  font-size: clamp(2.3rem, 1.35rem + 3.9vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
 }
 
-/* Big outlined word behind section titles, a nod to the brand guide covers. */
-@utility outline-word {
+@utility display-md {
+  font-size: clamp(1.75rem, 1.2rem + 2.3vw, 3.1rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+@utility text-orange-grad {
+  background-image: linear-gradient(180deg, var(--orange-light) 15%, var(--orange) 92%);
+  background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(20 35 58 / 0.09);
+}
+
+@utility text-teal-grad {
+  background-image: linear-gradient(180deg, var(--teal) 15%, var(--teal-dark) 92%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Three slanted bars before a label, as on the envelope of the brand guide. */
+@utility slashes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.6rem;
+    height: 0.8rem;
+    transform: skewX(-24deg);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--slash, var(--orange-light)) 0 0.3rem,
+      transparent 0.3rem 0.62rem
+    );
+  }
+}
+
+/* Outlined letters (section numbers and ghost words of the brand guide). */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke, var(--orange));
+}
+
+/* ---------- Surfaces ---------- */
+
+@utility bg-orange-grad {
+  background-image: linear-gradient(165deg, var(--orange-light) 0%, var(--orange) 55%, var(--orange-deep) 100%);
+}
+
+@utility bg-teal-grad {
+  background-image: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 52%, var(--teal-deep) 100%);
+}
+
+/* Fine paper grain, so large flat colours do not look plastic. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(rgb(20 35 58 / 0.16) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
 }
 
 /* Diagonal teal / orange band, from the letterhead and envelope. */
@@ -213,51 +196,355 @@ h3 {
   );
 }
 
+/* ---------- Buttons ---------- */
+
+/* ---------- Buttons ---------- */
+
+/*
+ * A button with relief: a solid ledge under it that shrinks when pressed, a light
+ * edge on top, a woven diamond pattern fading in on the right and a sheen on hover.
+ */
+@layer components {
+  .cta {
+    --lift: 5px;
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 0.85rem;
+    min-height: 4.25rem;
+    padding: 0.45rem 0.75rem 0.45rem 0.45rem;
+    border: 1px solid var(--edge);
+    border-radius: 1.3rem;
+    text-align: left;
+    user-select: none;
+    box-shadow:
+      inset 0 1px 0 var(--shine),
+      0 var(--lift) 0 var(--ledge),
+      0 24px 30px -18px var(--glow);
+    transition:
+      transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 0.18s ease;
+  }
+  .cta::before,
+  .cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .cta::before {
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 135% 0;
+    transition: background-position 0.8s ease;
+  }
+  .cta::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1l7 7-7 7-7-7zM8 5l3 3-3 3-3-3z' fill='none' stroke='%23ffffff'/%3E%3C/svg%3E");
+    background-position: right center;
+    opacity: 0.2;
+    mask-image: linear-gradient(90deg, transparent 52%, #000);
+  }
+  .cta:hover {
+    --lift: 7px;
+    transform: translateY(-2px);
+  }
+  .cta:hover::before {
+    background-position: -35% 0;
+  }
+  .cta:active {
+    --lift: 1px;
+    transform: translateY(4px);
+    transition-duration: 0.06s;
+  }
+
+  .cta-ico {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 0.08),
+      0 6px 12px -6px rgb(0 0 0 / 0.4);
+  }
+  .cta-ico svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .cta-title {
+    display: block;
+    font-family: var(--font-jost), system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .cta-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+  .cta-go {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-left: 0.4rem;
+    border-radius: 9999px;
+    background: var(--go);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cta:hover .cta-go {
+    transform: rotate(45deg);
+  }
+
+  .cta-orange {
+    --edge: #8f460d;
+    --ledge: #6f3308;
+    --glow: rgb(179 92 23 / 0.85);
+    --shine: rgb(255 255 255 / 0.4);
+    --go: rgb(255 255 255 / 0.2);
+    color: #fff;
+    background: linear-gradient(180deg, #d9760d 0%, #b35c17 55%, #9f4e0f 100%);
+  }
+  .cta-orange .cta-ico {
+    background: #fff;
+    color: #17a34a;
+  }
+
+  .cta-paper {
+    --edge: #ecdcbf;
+    --ledge: #cfae76;
+    --glow: rgb(20 35 58 / 0.45);
+    --shine: #fff;
+    --go: rgb(20 35 58 / 0.08);
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff 0%, #fbf0dd 100%);
+  }
+  .cta-paper::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1l7 7-7 7-7-7zM8 5l3 3-3 3-3-3z' fill='none' stroke='%23b35c17'/%3E%3C/svg%3E");
+  }
+  .cta-paper .cta-ico {
+    background: #1fbf5b;
+    color: #fff;
+  }
+
+  .cta-glass {
+    --edge: rgb(255 255 255 / 0.28);
+    --ledge: rgb(0 0 0 / 0.35);
+    --glow: rgb(0 0 0 / 0.5);
+    --shine: rgb(255 255 255 / 0.18);
+    --go: rgb(255 255 255 / 0.14);
+    color: #fff;
+    background: rgb(255 255 255 / 0.09);
+    backdrop-filter: blur(12px);
+  }
+  .cta-glass .cta-ico {
+    background: linear-gradient(180deg, #fff, #f6e6cf);
+    color: var(--teal-deep);
+  }
+
+  .cta-sm {
+    --lift: 3px;
+    column-gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.3rem;
+    border-radius: 9999px;
+  }
+  .cta-sm:hover {
+    --lift: 4px;
+  }
+  .cta-sm .cta-ico {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 9999px;
+  }
+  .cta-sm .cta-ico svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .cta-sm .cta-title {
+    font-size: 0.98rem;
+  }
+  .cta-sm .cta-go {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  @media (width < 22.5rem) {
+    .cta {
+      grid-template-columns: auto 1fr;
+      column-gap: 0.65rem;
+    }
+    .cta-go {
+      display: none;
+    }
+  }
+}
+
+/* Faint woven diamonds on dark panels. */
+@utility weave-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.055'%3E%3Cpath d='M28 4l24 24-24 24L4 28zM28 16l12 12-12 12-12-12zM0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
   to {
     transform: translateX(-50%);
   }
 }
 
 @utility marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee var(--speed, 36s) linear infinite;
+}
+
+@utility marquee-reverse {
+  animation: marquee var(--speed, 36s) linear infinite reverse;
 }
 
 @keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
 }
 
 @utility float {
-  animation: float-y 6s ease-in-out infinite;
+  animation: float-y 5.5s ease-in-out infinite;
 }
 
-/* Sections fade in as they scroll into view (no JS; ignored where unsupported). */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hand-drawn underline that traces itself (paths use pathLength="1"). */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 1.1s 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* First-screen entrance, staggered with --delay. */
+@utility rise {
+  animation: rise 0.8s var(--delay, 0s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Old mindset gets crossed out. */
+.strike {
+  background: linear-gradient(var(--orange-light), var(--orange-light)) 0 55% / 100% 2px no-repeat;
+}
+
+/* Scroll-driven effects (no JS; content is simply static where unsupported). */
 @supports (animation-timeline: view()) {
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: translateY(28px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
+      transform: translateY(36px);
     }
   }
+  /* Photos move a little slower than the page. */
+  @keyframes parallax {
+    from {
+      transform: translateY(-6%) scale(1.14);
+    }
+    to {
+      transform: translateY(6%) scale(1.14);
+    }
+  }
+  .parallax {
+    animation: parallax linear both;
+    animation-timeline: view();
+  }
+
   .reveal {
     animation: reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 22%;
+    animation-range: entry 0px entry 240px;
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0.14;
+    }
+  }
+  .light-up {
+    animation: light-up linear both;
+    animation-timeline: view();
+    animation-range: cover 8% cover 36%;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(4%);
+    }
+    to {
+      transform: translateX(-40%);
+    }
+  }
+  .drift {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+
+  @keyframes strike {
+    from {
+      background-size: 0% 2px;
+    }
+  }
+  .strike {
+    animation: strike linear both;
+    animation-timeline: view();
+    animation-range: cover 18% cover 40%;
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .progress {
+    display: none;
+  }
+}
+
+/* FAQ answers open smoothly where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
   }
 }
 
@@ -265,9 +552,11 @@ h3 {
   html {
     scroll-behavior: auto;
   }
-  .marquee,
-  .float,
-  .reveal {
+  *,
+  *::before,
+  *::after,
+  details::details-content {
     animation: none !important;
+    transition: none !important;
   }
 }

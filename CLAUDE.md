@@ -10,9 +10,18 @@ But : sensibiliser le Grand Nord Cameroun (éveil des consciences, éducation fi
 - Polices : Futura (titres) → **Jost**, son équivalent gratuit ; **Montserrat** pour le texte.
 - Logos dans `public/brand/`, extraits du PDF (fonds transparents). Ne jamais déformer, aplatir, incliner ni changer les proportions du logo (charte p. 19).
 
+## Design (« l'éveil »)
+- Une section = un fichier dans `components/` (hero, ribbons, manifesto, pillars, courage, about, ebooks, trainings, community, faq, footer, sticky-cta).
+- Photos et crédits : `lib/photos.ts` + `public/photos/` (licences Pexels, Unsplash, CC0, CC BY-SA ; crédits affichés dans le pied de page). Ne jamais présenter ces personnes comme des membres. Toujours `next/image`.
+- Motifs tissés en SVG/CSS dans `components/art.tsx` (visiteurs sur données mobiles : rester léger).
+- Boutons : composants `Cta` / `GroupButton` (`components/ui.tsx`), styles `.cta` dans `app/globals.css`.
+- Animations en CSS (`app/globals.css`), coupées par « réduire les animations ».
+- Vérifier chaque changement à 320, 390, 768, 1024 et 1440 px de large, sans défilement horizontal.
+
 ## Règles
 - Liens WhatsApp / TikTok : toujours via `lib/contact.ts`, jamais en dur.
-- Textes modifiables (5 piliers, e-books, formations, FAQ) : `lib/content.ts`.
+- Textes modifiables (menu, changements d'état d'esprit, 5 piliers, e-books, formations, FAQ) : `lib/content.ts`.
+- Lien du groupe changé ? Relancer `python3 scripts/qr.py` (code QR de la section « La communauté »).
 - N'inventer aucun chiffre ni titre. Les stats TikTok se mettent à jour à la main, avec la date.
 - On vouvoie le visiteur.
 - Next 16 : lire `node_modules/next/dist/docs/` avant d'écrire du code Next (`proxy.ts`, params `await`).

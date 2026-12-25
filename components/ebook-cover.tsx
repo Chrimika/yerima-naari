@@ -1,36 +1,39 @@
 import Image from "next/image";
-import monogramLight from "@/public/brand/monogram-light.png";
+import { Motif, WovenStrip } from "@/components/art";
+import { keepHyphens } from "@/components/ui";
+import monogramWhite from "@/public/brand/monogram-white.png";
 
-/** Stops "e-book" from breaking across two lines. */
-function keepHyphens(text: string) {
-  return text.replace(/-/g, "\u2011");
-}
-
-/** Book mockup drawn in CSS with the brand colours, until real covers exist. */
-export function EbookCover({ title, subtitle }: { title: string; subtitle: string }) {
+/** Book mockup drawn with the brand colours, until real covers exist. */
+export function EbookCover({
+  slug,
+  title,
+  subtitle,
+}: {
+  slug: string;
+  title: string;
+  subtitle: string;
+}) {
   return (
-    <div className="relative mx-auto w-[230px] sm:w-[260px] [perspective:1200px]">
-      <div className="relative aspect-[3/4.2] rounded-r-2xl rounded-l-md bg-teal-grad text-white overflow-hidden shadow-[18px_28px_50px_-18px_rgb(11_63_79/0.7)] [transform:rotateY(-14deg)_rotateX(4deg)] transition-transform duration-500 hover:[transform:rotateY(-4deg)_rotateX(2deg)]">
-        {/* spine */}
-        <div className="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
-        {/* diagonal band, from the letterhead */}
-        <div className="absolute -right-12 top-9 w-44 h-4 bg-orange-light rotate-[38deg]" />
-        <div className="absolute -right-12 top-[4.4rem] w-44 h-1 bg-white/70 rotate-[38deg]" />
+    <div className="relative w-[12.5rem] [perspective:1400px] sm:w-[16rem]">
+      <div className="relative aspect-[3/4.25] transition-transform duration-700 [transform-style:preserve-3d] [transform:rotateY(-20deg)_rotateX(5deg)] hover:[transform:rotateY(-6deg)_rotateX(2deg)]">
+        {/* back board and page edges */}
+        <div className="absolute inset-0 rounded-r-xl bg-orange-deep [transform:translate3d(10px,3px,-22px)]" />
+        <div className="absolute inset-y-[1.5%] -right-2 w-5 rounded-r-sm bg-[repeating-linear-gradient(90deg,#fff_0_2px,#ddd5c6_2px_3px)] [transform:translateZ(-8px)]" />
 
-        <div className="relative h-full flex flex-col p-6 pl-8">
-          <Image src={monogramLight} alt="" aria-hidden className="w-12 h-auto" />
-          <p className="mt-auto text-[0.65rem] font-bold uppercase tracking-[0.2em] text-orange-light">
-            E-book
-          </p>
-          <p className="mt-1 font-display text-2xl font-bold leading-tight">{keepHyphens(title)}</p>
-          <p className="mt-2 text-xs text-white/75 leading-snug">{subtitle}</p>
-          <p className="mt-6 pt-3 border-t border-white/20 text-xs font-semibold tracking-wide">
-            Yérima Na&apos;ari
-          </p>
+        <div className="absolute inset-0 overflow-hidden rounded-l-md rounded-r-xl bg-teal-grad text-white shadow-[30px_40px_60px_-20px_rgb(0_0_0/0.65)]">
+          <Motif name="sun" className="absolute -right-16 -top-16 h-52 w-52 text-orange-light/70" />
+          <div className="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/45 via-black/10 to-white/10" />
+
+          <div className="relative flex h-full flex-col p-5 pl-8 sm:p-6 sm:pl-9">
+            <Image src={monogramWhite} alt="" aria-hidden className="h-auto w-11" />
+            <p className="mt-auto text-[0.6rem] font-bold uppercase tracking-[0.24em] text-orange-light">E-book</p>
+            <p className="mt-1 font-display text-[1.5rem] font-bold leading-[1.08] sm:text-3xl">{keepHyphens(title)}</p>
+            <p className="mt-2 text-[0.7rem] leading-snug text-white/75">{subtitle}</p>
+            <WovenStrip id={`woven-${slug}`} className="my-4" />
+            <p className="text-[0.7rem] font-semibold tracking-wide">Yérima Na&apos;ari</p>
+          </div>
         </div>
       </div>
-      {/* pages */}
-      <div className="absolute top-2 bottom-2 -right-2 w-3 rounded-r-md bg-[repeating-linear-gradient(90deg,#fff_0_2px,#ece6dc_2px_3px)] -z-10 [transform:rotateY(-14deg)]" />
     </div>
   );
 }

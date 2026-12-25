@@ -1,8 +1,16 @@
+import { About } from "@/components/about";
+import { Community } from "@/components/community";
+import { Courage } from "@/components/courage";
+import { Ebooks } from "@/components/ebooks";
+import { Faq } from "@/components/faq";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
-import { About, Community, Ebooks, Faq, Mission, ThemesBand, Trainings } from "@/components/sections";
-import { Footer } from "@/components/footer";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { Manifesto } from "@/components/manifesto";
+import { Pillars } from "@/components/pillars";
+import { Ribbons } from "@/components/ribbons";
+import { StickyCta } from "@/components/sticky-cta";
+import { Trainings } from "@/components/trainings";
 
 export default function Home() {
   return (
@@ -10,8 +18,10 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <ThemesBand />
-        <Mission />
+        <Ribbons />
+        <Manifesto />
+        <Pillars />
+        <Courage />
         <About />
         <Ebooks />
         <Trainings />
@@ -19,7 +29,7 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <StickyCta />
     </>
   );
 }

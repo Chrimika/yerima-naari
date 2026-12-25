@@ -1,112 +1,169 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { WhatsAppIcon } from "@/components/icons";
-import { WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { Cta, GroupButton } from "@/components/ui";
+import { TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { NAV } from "@/lib/content";
 import logo from "@/public/brand/logo-horizontal.png";
-
-const NAV = [
-  { href: "#mission", label: "Mission" },
-  { href: "#a-propos", label: "À propos" },
-  { href: "#ebooks", label: "E-books" },
-  { href: "#formations", label: "Formations" },
-  { href: "#faq", label: "Questions" },
-];
+import logoLight from "@/public/brand/logo-horizontal-light.png";
+import monogramWhite from "@/public/brand/monogram-white.png";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // While the full-screen menu is open: lock the page, close on Escape or on a wide screen.
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onWide = () => wide.matches && close();
+    document.body.style.overflow = "hidden";
+    const focus = window.setTimeout(() => closeRef.current?.focus(), 60);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.clearTimeout(focus);
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
   return (
-    <header
-      className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-        open
-          ? "bg-cream shadow-[0_1px_0_var(--line)]"
-          : scrolled
-            ? "bg-cream/95 backdrop-blur-md shadow-[0_1px_0_var(--line)]"
-            : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
-        <Link href="/" aria-label="Yérima Na'ari, accueil" className="shrink-0">
-          <Image src={logo} alt="Yérima Na'ari" priority className="h-10 w-auto" />
-        </Link>
+    <>
+      <div aria-hidden className="progress fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-orange-light" />
 
-        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-8">
-          {NAV.map((item) => (
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className={`mx-auto flex h-[3.75rem] max-w-[75rem] items-center justify-between gap-4 rounded-full border pl-4 pr-1.5 backdrop-blur-xl transition-[background-color,box-shadow,border-color] duration-500 sm:h-[4.25rem] sm:pl-6 sm:pr-2.5 ${
+            scrolled
+              ? "border-line bg-white/90 shadow-[0_18px_40px_-22px_rgb(20_35_58/0.45)]"
+              : "border-white/80 bg-white/90"
+          }`}
+        >
+          <Link href="/" aria-label="Yérima Na'ari, accueil" className="shrink-0 rounded-lg">
+            <Image src={logo} alt="Yérima Na'ari" priority className="h-9 w-auto sm:h-10" />
+          </Link>
+
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+            {NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-4 py-2 text-sm font-semibold text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <GroupButton size="sm" sub="" className="hidden sm:inline-grid" />
             <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-ink/75 hover:text-orange transition-colors"
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Rejoindre le groupe WhatsApp"
+              className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white sm:hidden"
             >
-              {item.label}
+              <WhatsAppIcon className="h-5 w-5" />
             </a>
-          ))}
-        </nav>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label="Ouvrir le menu"
+              className="grid h-12 w-12 place-items-center rounded-full bg-ink text-white lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </header>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={WHATSAPP_GROUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary !py-2.5 !px-4 text-sm hidden sm:inline-flex"
-          >
-            <WhatsAppIcon className="w-4 h-4" />
-            Rejoindre le groupe
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className="lg:hidden grid place-items-center w-11 h-11 rounded-full bg-white border border-line"
-          >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+      {/* Full-screen menu. Sibling of the header: a blurred parent would trap a fixed child. */}
+      <div
+        id="menu-mobile"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!open}
+        className={`fixed inset-0 z-50 overflow-y-auto bg-[linear-gradient(170deg,var(--night)_0%,var(--teal-deep)_55%,var(--teal-dark)_100%)] text-white transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] lg:hidden ${
+          open
+            ? "visible [clip-path:circle(160%_at_calc(100%_-_2.5rem)_2.5rem)]"
+            : "invisible [clip-path:circle(0%_at_calc(100%_-_2.5rem)_2.5rem)]"
+        }`}
+      >
+        <Image
+          src={monogramWhite}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -right-16 bottom-10 h-auto w-72 opacity-[0.07]"
+        />
+        <div className="relative flex min-h-full flex-col px-6 pb-8">
+          <div className="flex h-[5.25rem] shrink-0 items-center justify-between">
+            <Image src={logoLight} alt="Yérima Na'ari" className="h-10 w-auto" />
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer le menu"
+              className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <nav aria-label="Navigation mobile" className="mt-2">
+            <ul>
+              {NAV.map((item, i) => (
+                <li key={item.href} className="border-b border-white/15">
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center gap-4 py-4 transition-[opacity,translate] duration-500 ${
+                      open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                    }`}
+                    style={{ transitionDelay: open ? `${0.15 + i * 0.06}s` : "0s" }}
+                  >
+                    <span className="w-7 text-xs font-bold text-orange-light">0{i + 1}</span>
+                    <span className="font-display text-[2rem] font-semibold leading-none">{item.label}</span>
+                    <ArrowUpRight className="ml-auto h-5 w-5 text-white/50" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-auto grid gap-3 pt-8">
+            <GroupButton tone="paper" className="w-full" />
+            <Cta
+              href={TIKTOK_URL}
+              external
+              tone="glass"
+              icon={<TikTokIcon />}
+              title={`TikTok ${TIKTOK_HANDLE}`}
+              sub="Les vidéos en Fulfulde"
+              className="w-full"
+            />
+          </div>
         </div>
       </div>
-
-      {open && (
-        <nav
-          id="menu-mobile"
-          aria-label="Navigation mobile"
-          className="lg:hidden border-t border-line px-5 pb-6 pt-2"
-        >
-          <ul className="flex flex-col">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3.5 text-lg font-semibold font-display border-b border-line"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={WHATSAPP_GROUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary w-full mt-5"
-          >
-            <WhatsAppIcon className="w-5 h-5" />
-            Rejoindre le groupe WhatsApp
-          </a>
-        </nav>
-      )}
-    </header>
+    </>
   );
 }

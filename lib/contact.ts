@@ -3,7 +3,10 @@
  * Never hardcode these links in a component: import them from here.
  */
 
-/** Community WhatsApp group (link taken from the TikTok bio, Dec 2026). */
+/**
+ * Community WhatsApp group (link taken from the TikTok bio, Dec 2026).
+ * After changing it, run `python3 scripts/qr.py` to redraw the QR code.
+ */
 export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/Gjt9fCl8c1L4SAo4xP2gjv";
 
 /** Public WhatsApp number shown in the TikTok bio. */

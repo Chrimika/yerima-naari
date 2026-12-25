@@ -1,7 +1,27 @@
 /**
- * Editable content of the home page: mission pillars, e-books, trainings.
+ * Editable content of the home page: menu, mindset shifts, pillars, e-books, trainings.
  * Change the texts here, the components only render them.
  */
+
+export const NAV = [
+  { href: "#mission", label: "Mission" },
+  { href: "#a-propos", label: "À propos" },
+  { href: "#ebooks", label: "E-books" },
+  { href: "#formations", label: "Formations" },
+  { href: "#faq", label: "Questions" },
+];
+
+/**
+ * "From one mindset to another", worded from the five objectives of the brand guide.
+ * To be validated by Yérima Na'ari.
+ */
+export const MINDSET_SHIFTS = [
+  { from: "De la résignation", to: "à l'action" },
+  { from: "Des croyances qui freinent", to: "à la confiance" },
+  { from: "De l'argent qui file", to: "à l'épargne qui grandit" },
+  { from: "De l'attente d'un emploi", to: "à la création de richesse" },
+  { from: "De l'oubli de ses racines", to: "à la fierté de sa culture" },
+];
 
 export type Pillar = {
   icon: "landmark" | "lightbulb" | "wallet" | "trending" | "users";
@@ -85,7 +105,7 @@ export const TRAININGS: Training[] = [
   {
     icon: "wallet",
     title: "Éducation financière",
-    text: "Budget, épargne, dettes : reprendre la main sur son argent.",
+    text: "Budget, épargne, dettes : reprendre la main sur son argent.",
   },
   {
     icon: "briefcase",
@@ -101,19 +121,19 @@ export const TRAININGS: Training[] = [
 
 export const FAQ = [
   {
-    q: "Le groupe WhatsApp est-il gratuit ?",
-    a: "Oui. Il suffit d'ouvrir le lien et d'appuyer sur « Rejoindre le groupe ».",
+    q: "Le groupe WhatsApp est-il gratuit ?",
+    a: "Oui. Il suffit d'ouvrir le lien et d'appuyer sur « Rejoindre le groupe ».",
   },
   {
-    q: "Quand sortira le premier e-book ?",
+    q: "Quand sortira le premier e-book ?",
     a: "Très bientôt. La date et le lien d'achat seront annoncés en premier dans le groupe WhatsApp.",
   },
   {
-    q: "Comment pourrai-je payer les e-books et formations ?",
+    q: "Comment pourrai-je payer les e-books et formations ?",
     a: "Par Mobile Money ou par carte bancaire, directement sur ce site, dès l'ouverture des ventes.",
   },
   {
-    q: "Qui porte le projet Yérima Na'ari ?",
+    q: "Qui porte le projet Yérima Na'ari ?",
     a: "Yérima Na'ari, jeune Camerounais originaire du village de Na'ari. Le projet est porté par AMS Solutions.",
   },
 ];
