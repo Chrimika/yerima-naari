@@ -1,5 +1,5 @@
 import { db } from "@/lib/server/firebase-admin";
-import { getCheckout } from "@/lib/server/saspay";
+import { getCheckout, saspayConfigured } from "@/lib/server/saspay";
 
 /** SERVER ONLY. One document per submitted form: `registrations/{reference}`. */
 
@@ -20,6 +20,8 @@ export type Registration = {
   saspaySessionId?: string;
   /** E-book sent and support started (ticked by the admin). */
   delivered?: boolean;
+  /** Last time the buyer downloaded the book. */
+  downloadedAt?: string;
 };
 
 export type PaymentState = Registration["status"] | "not_found" | "mismatch" | "error";
@@ -58,4 +60,18 @@ export async function reconcile(reference: string, verifiedBy: "return" | "webho
     return "cancelled";
   }
   return "pending";
+}
+
+/**
+ * Buyers do not always come back to the site after paying on their phone: the
+ * admin pages ask SasPay about the payments still open, so the balance is right.
+ */
+export async function reconcilePending(): Promise<void> {
+  if (!saspayConfigured()) return;
+  try {
+    const open = await db().collection(REGISTRATIONS).where("status", "==", "pending").limit(40).get();
+    await Promise.allSettled(open.docs.map((d) => reconcile(d.id, "admin")));
+  } catch (error) {
+    console.error("[reconcile pending]", error);
+  }
 }

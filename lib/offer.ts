@@ -14,7 +14,7 @@ export const PROMO_END_LABEL = "31 janvier à minuit";
  * Online payment opens only when this is true AND the SasPay key is configured.
  * Keep false until the e-book exists.
  */
-export const SALES_OPEN = false;
+export const SALES_OPEN = true;
 
 /**
  * The free support explained in Fulfulde. To be written by Yérima Na'ari:

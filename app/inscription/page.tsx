@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Check } from "lucide-react";
 import { PriceTag } from "@/components/price-tag";
@@ -9,7 +10,7 @@ import { saspayConfigured } from "@/lib/server/saspay";
 
 export const metadata: Metadata = {
   title: "Inscription",
-  description: "Inscrivez-vous pour l'e-book Yérima Na'ari : l'accompagnement est offert.",
+  description: "Le livre « Quitte la pauvreté, deviens quelqu'un qui possède » de Yérima Na'ari : l'accompagnement est offert.",
   alternates: { canonical: "/inscription" },
 };
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 const INCLUDED = [
-  "L'e-book Yérima Na'ari",
+  "Le livre « Quitte la pauvreté, deviens quelqu'un qui possède », en PDF (français et anglais)",
   "L'accompagnement offert, sans rien payer de plus",
 ];
 
@@ -34,6 +35,14 @@ export default function InscriptionPage() {
           </h1>
 
           <div className="grain mt-8 overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-8">
+            <Image
+              src="/ebook/couverture-fr.jpg"
+              alt="Couverture du livre « Quitte la pauvreté, deviens quelqu'un qui possède »"
+              width={875}
+              height={1240}
+              sizes="9rem"
+              className="mb-6 h-auto w-36 rounded-lg shadow-2xl"
+            />
             <PriceTag />
             <ul className="mt-6 grid gap-3 border-t border-white/15 pt-6">
               {INCLUDED.map((line) => (
@@ -49,6 +58,9 @@ export default function InscriptionPage() {
           <p className="mt-5 text-sm leading-relaxed text-muted">
             Environ 3 minutes. Vos réponses restent confidentielles.
           </p>
+          {salesOpen && (
+            <p className="mt-2 text-sm leading-relaxed text-muted">Après le paiement, vous téléchargez le livre tout de suite.</p>
+          )}
           {!salesOpen && (
             <p className="mt-2 text-sm leading-relaxed text-muted">
               L&apos;e-book arrive bientôt. Laissez-nous vos coordonnées : vous ne payez rien maintenant.

@@ -4,7 +4,9 @@ import { PriceTag } from "@/components/price-tag";
 import { BookOpen, Check, Clock, CreditCard, Smartphone } from "lucide-react";
 import { EbookCover } from "@/components/ebook-cover";
 import { Cta, keepHyphens, SectionLabel } from "@/components/ui";
-import { EBOOKS, EBOOK_THEMES, type Ebook } from "@/lib/content";
+import { EBOOKS, EBOOK_STEPS, type Ebook } from "@/lib/content";
+import { SALES_OPEN } from "@/lib/offer";
+import { saspayConfigured } from "@/lib/server/saspay";
 import monogram from "@/public/brand/monogram.png";
 
 /** Small phone showing that the e-book can be read on it. Text lines are placeholders. */
@@ -28,7 +30,7 @@ function ReaderPhone({ title }: { title: string }) {
 }
 
 function EbookFeature({ ebook }: { ebook: Ebook }) {
-  const soon = ebook.status === "bientot";
+  const soon = !(SALES_OPEN && saspayConfigured());
   return (
     <article className="reveal grain grid overflow-hidden rounded-[2.25rem] bg-ink text-white sm:rounded-[2.75rem] lg:grid-cols-[0.95fr_1.05fr]">
       {/* stage */}
@@ -38,7 +40,7 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         <div aria-hidden className="absolute bottom-6 left-1/2 h-10 w-4/5 -translate-x-1/2 rounded-[100%] bg-black/45 blur-xl" />
 
         <div className="relative -translate-x-6 sm:-translate-x-10">
-          <EbookCover slug={ebook.slug} title={ebook.title} subtitle={ebook.subtitle} />
+          <EbookCover slug={ebook.slug} title={ebook.title} subtitle={ebook.subtitle} image={ebook.cover} />
         </div>
         <ReaderPhone title={ebook.title} />
 
@@ -56,9 +58,9 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         <h3 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">{keepHyphens(ebook.title)}</h3>
         <p className="mt-2 text-white/65">{ebook.subtitle}</p>
 
-        <p className="slashes mt-9 text-white/80">Les thèmes de nos e-books</p>
+        <p className="slashes mt-9 text-white/80">Les six étapes du livre</p>
         <ol className="mt-4 border-t border-white/12">
-          {EBOOK_THEMES.map((t, i) => (
+          {EBOOK_STEPS.map((t, i) => (
             <li key={t} className="flex items-baseline gap-4 border-b border-white/12 py-3.5">
               <span className="font-display text-sm font-bold text-orange-light">0{i + 1}</span>
               <span className="font-display text-lg font-medium leading-snug sm:text-xl">{t}</span>
@@ -67,6 +69,10 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         </ol>
 
         <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+          <li className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2">
+            <BookOpen className="h-4 w-4 text-orange-light" />
+            60 pages, en français et en anglais
+          </li>
           <li className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2">
             <Smartphone className="h-4 w-4 text-orange-light" />
             Mobile Money

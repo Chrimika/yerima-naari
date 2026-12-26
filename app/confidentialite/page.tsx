@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     title: "Ce que nous enregistrons",
-    text: "Les réponses du formulaire d'inscription (nom, sexe, âge, numéro WhatsApp, e-mail, ville, pays, activité, parcours, objectifs) et, si vous payez, le montant et l'état du paiement. Nous ne voyons jamais votre code Mobile Money ni le numéro de votre carte : le paiement se fait chez notre prestataire SasPay.",
+    text: "Les réponses du formulaire d'inscription (nom, sexe, âge, numéro WhatsApp, e-mail, ville, pays, activité, parcours, objectifs) et, si vous payez, le montant, l'état du paiement et la date de téléchargement du livre. Nous ne voyons jamais votre code Mobile Money ni le numéro de votre carte : le paiement se fait chez notre prestataire SasPay.",
   },
   {
     title: "Pourquoi",

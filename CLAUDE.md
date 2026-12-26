@@ -31,6 +31,9 @@ But : sensibiliser le Grand Nord Cameroun (éveil des consciences, éducation fi
 - Projet Firebase `yerima-a5279` (forfait Spark), Firestore en `europe-west1`, connexion Google seule, domaine `yerima-naari.vercel.app` autorisé. Fonctions Vercel en `cdg1` (`vercel.json`).
 - Pages : `/` (accueil), `/inscription` (formulaire), `/confidentialite`, `/admin` (inscrits + visites).
 - Formulaire en 4 étapes, adapté du formulaire d'adhésion d'exemple fourni : champs dans `lib/registration.ts`. La page, la validation, l'admin et l'export CSV suivent cette liste.
+- Le livre (ventes ouvertes, `SALES_OPEN`) : PDF français et anglais dans la collection `ebooks` (jamais dans ce dépôt public), chargés avec `scripts/upload-ebook.mjs`, servis par `/api/ebook` aux seules inscriptions `paid`. Sources locales dans `private/ebook/` (ignoré par git). La version fulfulde attend sa relecture.
+- La clé SasPay est celle de X-Gen (même compte) : son webhook pointe vers X-Gen. Un paiement est confirmé au retour de l'acheteur, au téléchargement, ou à l'ouverture de l'admin (`reconcilePending`).
+- Ne jamais créer de vraie session SasPay en test : pas de `SASPAY_API_KEY` dans `.env.local`.
 - Solde et retraits : solde = inscriptions `paid` − retraits `paid` (rien de stocké). Seul le porteur du projet demande (minimum 3 000), seul le gestionnaire du site valide après avoir envoyé l'argent à la main (`lib/wallet.ts`, `app/api/admin/retraits`). Une seule demande en attente à la fois. E-mail au gestionnaire seulement si `RESEND_API_KEY` est défini.
 - Offre : `lib/offer.ts` (3 000 FCFA jusqu'au 31 janvier 2027 à minuit, puis 5 000 ; `SALES_OPEN` ; texte Fulfulde de l'accompagnement, masqué tant qu'il est vide).
 - Routes : `/api/inscription`, `/api/payments/verify`, `/api/webhooks/saspay`, `/api/track`, `/api/admin/{inscrits,visites}`. Code serveur dans `lib/server/`.

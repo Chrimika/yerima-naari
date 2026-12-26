@@ -48,6 +48,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | "paid" | "unpaid" | "todo">("all");
   const [busy, setBusy] = useState("");
+  const [copied, setCopied] = useState("");
 
   const load = useCallback(async () => {
     const res = await adminFetch("/api/admin/inscrits").catch(() => null);
@@ -99,7 +100,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
         <Stat label="Inscrits" value={rows.length} />
         <Stat label="Payés" value={paid.length} />
         <Stat label="Encaissé (FCFA)" value={paid.reduce((s, r) => s + r.amount, 0).toLocaleString("fr-FR")} />
-        <Stat label="E-books à envoyer" value={paid.filter((r) => !r.delivered).length} />
+        <Stat label="Livres à remettre" value={paid.filter((r) => !r.delivered).length} />
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -117,7 +118,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
         <Chip active={filter === "all"} onClick={() => setFilter("all")}>Tous</Chip>
         <Chip active={filter === "paid"} onClick={() => setFilter("paid")}>Payés</Chip>
         <Chip active={filter === "unpaid"} onClick={() => setFilter("unpaid")}>Non payés</Chip>
-        <Chip active={filter === "todo"} onClick={() => setFilter("todo")}>À envoyer</Chip>
+        <Chip active={filter === "todo"} onClick={() => setFilter("todo")}>À remettre</Chip>
         <span className="ml-auto flex gap-2">
           <button type="button" onClick={load} aria-label="Actualiser" className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-white">
             <RefreshCw className="h-4 w-4" />
@@ -191,8 +192,17 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
               {r.status === "paid" && (
                 <label className="flex cursor-pointer items-center gap-2 font-semibold">
                   <input type="checkbox" checked={Boolean(r.delivered)} disabled={busy === r.reference} onChange={(e) => act(r.reference, "delivered", e.target.checked)} className="h-5 w-5 accent-teal-dark" />
-                  E-book envoyé
+                  Livre remis
                 </label>
+              )}
+              {r.status === "paid" && (
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/inscription?ref=${r.reference}`).then(() => setCopied(r.reference))}
+                  className="rounded-full border-2 border-line px-4 py-1.5 font-semibold hover:border-ink"
+                >
+                  {copied === r.reference ? "Lien copié" : "Copier le lien du livre"}
+                </button>
               )}
             </div>
           </li>

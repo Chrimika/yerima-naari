@@ -3,6 +3,7 @@ import { firebaseConfigured } from "@/lib/server/firebase-admin";
 import { roleOf, verifyAdmin } from "@/lib/server/admin-auth";
 import { createWithdrawal, readWallet, settleWithdrawal } from "@/lib/server/wallet";
 import { notifyManager } from "@/lib/server/notify";
+import { reconcilePending } from "@/lib/server/registrations";
 import { cleanText } from "@/lib/registration";
 import { formatFcfa } from "@/lib/offer";
 import { MIN_WITHDRAWAL, OPERATORS } from "@/lib/wallet";
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
   if (!firebaseConfigured()) return notReady();
   const email = await verifyAdmin(request);
   if (!email) return fail(401, "Accès refusé.");
+  await reconcilePending();
   return Response.json({ role: roleOf(email), ...(await readWallet()) });
 }
 

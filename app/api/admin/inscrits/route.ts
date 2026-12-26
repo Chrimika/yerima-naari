@@ -1,6 +1,6 @@
 import { db, firebaseConfigured } from "@/lib/server/firebase-admin";
 import { verifyAdmin } from "@/lib/server/admin-auth";
-import { reconcile, REFERENCE_RE, REGISTRATIONS } from "@/lib/server/registrations";
+import { reconcile, reconcilePending, REFERENCE_RE, REGISTRATIONS } from "@/lib/server/registrations";
 
 export const maxDuration = 60;
 
@@ -11,6 +11,7 @@ const notReady = () => Response.json({ error: "La clé du serveur Firebase n'est
 export async function GET(request: Request) {
   if (!firebaseConfigured()) return notReady();
   if (!(await verifyAdmin(request))) return denied();
+  await reconcilePending();
   const snap = await db().collection(REGISTRATIONS).orderBy("createdAt", "desc").limit(2000).get();
   return Response.json({ registrations: snap.docs.map((d) => d.data()) });
 }

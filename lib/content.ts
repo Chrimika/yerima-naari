@@ -64,7 +64,8 @@ export type Ebook = {
   /** Shown on the cover. Keep short. */
   title: string;
   subtitle: string;
-  status: "bientot" | "disponible";
+  /** Front cover, in /public. */
+  cover?: string;
 };
 
 /**
@@ -72,19 +73,21 @@ export type Ebook = {
  */
 export const EBOOKS: Ebook[] = [
   {
-    slug: "ebook-1",
-    title: "Le premier e-book",
-    subtitle: "Titre dévoilé très bientôt",
-    status: "bientot",
+    slug: "quitte-la-pauvrete",
+    title: "Quitte la pauvreté, deviens quelqu'un qui possède",
+    subtitle: "Eggou talakaakou, warta djaoumou ndjaoudi",
+    cover: "/ebook/couverture-fr.jpg",
   },
 ];
 
-/** What the e-books will cover (themes of the brand guide). */
-export const EBOOK_THEMES = [
-  "Changer sa façon de voir l'argent",
-  "Épargner, même avec peu",
-  "Lancer une activité qui rapporte",
-  "Construire un patrimoine pour sa famille",
+/** The book's six steps, as written in its table of contents. */
+export const EBOOK_STEPS = [
+  "Comprendre d'où tu viens",
+  "Vaincre ta peur",
+  "Te prendre en main",
+  "Maîtriser ton argent",
+  "Grandir avec les autres",
+  "Bâtir et transmettre",
 ];
 
 export type Training = {
@@ -123,16 +126,16 @@ export const FAQ = [
     a: "Oui. Il suffit d'ouvrir le lien et d'appuyer sur « Rejoindre le groupe ».",
   },
   {
-    q: "Quand sortira le premier e-book ?",
-    a: "Très bientôt. Vous pouvez déjà vous inscrire sur le site ; la sortie sera aussi annoncée dans le groupe WhatsApp.",
+    q: "Qu'y a-t-il dans le livre ?",
+    a: "60 pages en six étapes et dix chapitres, avec un exercice par chapitre, un cahier et un plan de trente jours. Il est en français et en anglais.",
   },
   {
     q: "Que comprend l'achat de l'e-book ?",
     a: "L'e-book et un accompagnement offert : vous ne payez rien de plus pour être accompagné.",
   },
   {
-    q: "Comment pourrai-je payer les e-books et formations ?",
-    a: "Par Mobile Money ou par carte bancaire, directement sur ce site, dès l'ouverture des ventes.",
+    q: "Comment payer et recevoir le livre ?",
+    a: "Remplissez le formulaire, puis payez par Mobile Money ou par carte bancaire. Dès que le paiement est confirmé, vous téléchargez le livre en PDF.",
   },
   {
     q: "Qui porte le projet Yérima Na'ari ?",

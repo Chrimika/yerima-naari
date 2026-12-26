@@ -47,3 +47,6 @@ vault/.obsidian/cache
 
 # graphify (graphe du code, régénérable avec `graphify update .`)
 graphify-out/
+
+# E-book files: sold, never in this public repository
+/private/

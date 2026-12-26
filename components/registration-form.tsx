@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, CircleAlert, Clock, LoaderCircle, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CircleAlert, Clock, Download, LoaderCircle, Send } from "lucide-react";
 import { GroupButton } from "@/components/ui";
 import { FIELDS, STEPS, validate, type Field, type Values } from "@/lib/registration";
 import { formatFcfa } from "@/lib/offer";
+import { EBOOK_FILES, PURCHASE_KEY, type EbookLang } from "@/lib/ebook";
 
 const inputClass =
   "w-full rounded-2xl border-2 bg-white px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/50 focus:border-teal";
@@ -107,6 +108,17 @@ function FieldBox({
   );
 }
 
+/** Private mode may refuse storage: the purchase link then simply is not remembered. */
+function savedPurchase() {
+  try {
+    return localStorage.getItem(PURCHASE_KEY);
+  } catch {
+    return null;
+  }
+}
+const noSubscription = () => () => {};
+const DOWNLOAD_LABEL: Record<EbookLang, string> = { fr: "Le livre en français", en: "Le livre en anglais" };
+
 /** Screen after SasPay: asks our server for the real status until it is settled. */
 function PaymentReturn({ reference }: { reference: string }) {
   const [status, setStatus] = useState("checking");
@@ -147,7 +159,7 @@ function PaymentReturn({ reference }: { reference: string }) {
     paid: {
       icon: <Check className="h-8 w-8" />,
       title: "Paiement reçu, merci !",
-      text: "Nous vous écrirons sur WhatsApp pour vous remettre l'e-book et commencer votre accompagnement offert.",
+      text: "Téléchargez votre livre. Gardez le lien de cette page pour le retrouver. Nous vous écrirons sur WhatsApp pour votre accompagnement offert.",
     },
     registered: {
       icon: <Check className="h-8 w-8" />,
@@ -166,6 +178,26 @@ function PaymentReturn({ reference }: { reference: string }) {
       <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-teal-grad text-white">{screen.icon}</span>
       <h2 className="mt-6 text-2xl font-bold sm:text-3xl">{screen.title}</h2>
       <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">{screen.text}</p>
+      {status === "paid" && (
+        <>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            {(Object.keys(EBOOK_FILES) as EbookLang[]).map((lang) => (
+              <a
+                key={lang}
+                href={`/api/ebook?ref=${encodeURIComponent(reference)}&lang=${lang}`}
+                download
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white"
+              >
+                <Download className="h-5 w-5" />
+                {DOWNLOAD_LABEL[lang]}
+              </a>
+            ))}
+          </div>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted">
+            Le téléchargement ne démarre pas&nbsp;? Ouvrez cette page dans Chrome ou Safari.
+          </p>
+        </>
+      )}
       <div className="mt-8 flex justify-center">
         <GroupButton />
       </div>
@@ -184,6 +216,7 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
   const [done, setDone] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
+  const purchase = useSyncExternalStore(noSubscription, savedPurchase, () => null);
 
   if (reference) return <PaymentReturn reference={reference} />;
 
@@ -261,7 +294,12 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
       if (data?.errors) showErrors(data.errors);
       return setMessage(data?.error ?? "Connexion impossible. Vérifiez votre réseau puis réessayez.");
     }
-    if (data.checkoutUrl) return window.location.assign(data.checkoutUrl);
+    if (data.checkoutUrl) {
+      try {
+        localStorage.setItem(PURCHASE_KEY, data.reference);
+      } catch {}
+      return window.location.assign(data.checkoutUrl);
+    }
     setSending(false);
     setDone(true);
     window.scrollTo({ top: 0 });
@@ -274,6 +312,15 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
       noValidate
       className="grid scroll-mt-4 gap-7 rounded-[2rem] border border-line bg-white/70 p-5 sm:p-9"
     >
+      {purchase && step === 0 && (
+        <p className="rounded-2xl bg-sand px-4 py-3 text-sm">
+          Vous avez déjà payé sur ce téléphone&nbsp;?{" "}
+          <a href={`/inscription?ref=${encodeURIComponent(purchase)}`} className="font-bold text-teal-dark underline">
+            Retrouver mon livre
+          </a>
+        </p>
+      )}
+
       <div>
         <p className="text-sm font-bold text-teal-dark">
           Étape {step + 1} sur {STEPS.length}
