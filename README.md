@@ -1,6 +1,6 @@
 # yerima-naari
 
-Site de **Yérima Na'ari** : éveiller les consciences du Grand Nord Cameroun (développement personnel, éducation financière, entrepreneuriat, en Fulfulde de Garoua). Projet porté par AMS Solutions.
+Site de **Yérima Na'ari** : éveiller les consciences du Grand Nord Cameroun (développement personnel, éducation financière, entrepreneuriat, en Fulfulde de Garoua). Projet porté par M. AMS.
 
 Next.js 16 · Tailwind CSS 4 · TypeScript.
 

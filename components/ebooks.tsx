@@ -1,15 +1,11 @@
 import Image from "next/image";
-import { Check, Clock, CreditCard, Smartphone } from "lucide-react";
+import { Accompaniment } from "@/components/accompaniment";
+import { PriceTag } from "@/components/price-tag";
+import { BookOpen, Check, Clock, CreditCard, Smartphone } from "lucide-react";
 import { EbookCover } from "@/components/ebook-cover";
-import { WhatsAppIcon } from "@/components/icons";
-import { Cta, GroupButton, keepHyphens, SectionLabel } from "@/components/ui";
-import { whatsappUrl } from "@/lib/contact";
+import { Cta, keepHyphens, SectionLabel } from "@/components/ui";
 import { EBOOKS, EBOOK_THEMES, type Ebook } from "@/lib/content";
 import monogram from "@/public/brand/monogram.png";
-
-function formatFcfa(n: number) {
-  return `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, "\u00a0")} FCFA`;
-}
 
 /** Small phone showing that the e-book can be read on it. Text lines are placeholders. */
 function ReaderPhone({ title }: { title: string }) {
@@ -81,28 +77,16 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
           </li>
         </ul>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-          {soon ? (
-            <GroupButton className="w-full sm:w-auto" title="Me prévenir" sub="De la sortie, sur WhatsApp" />
-          ) : (
-            <Cta
-              href={whatsappUrl(`Bonjour, je veux acheter l'e-book « ${ebook.title} ».`)}
-              external
-              icon={<WhatsAppIcon />}
-              title="Commander l'e-book"
-              sub="Sur WhatsApp"
-              className="w-full sm:w-auto"
-            />
-          )}
-          {ebook.priceFcfa ? (
-            <span className="font-display text-3xl font-bold">{formatFcfa(ebook.priceFcfa)}</span>
-          ) : null}
+        <div className="mt-8 border-t border-white/12 pt-8">
+          <PriceTag />
+          <Cta
+            href="/inscription"
+            icon={<BookOpen />}
+            title={soon ? "Je m'inscris" : "Acheter l'e-book"}
+            sub="Accompagnement offert"
+            className="mt-7 w-full sm:w-auto"
+          />
         </div>
-        {soon && (
-          <p className="mt-4 text-sm text-white/55">
-            La sortie sera annoncée en premier dans le groupe WhatsApp.
-          </p>
-        )}
       </div>
     </article>
   );
@@ -126,6 +110,7 @@ export function Ebooks() {
           <EbookFeature key={e.slug} ebook={e} />
         ))}
       </div>
+      <Accompaniment />
     </section>
   );
 }

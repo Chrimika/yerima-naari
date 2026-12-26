@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CheckCheck, ChevronLeft } from "lucide-react";
 import { TikTokIcon } from "@/components/icons";
+import { InstallApp } from "@/components/install-app";
 import { Cta, GroupButton } from "@/components/ui";
 import { TIKTOK_FOLLOWERS, TIKTOK_URL } from "@/lib/contact";
 import monogramWhite from "@/public/brand/monogram-white.png";
@@ -89,6 +90,7 @@ export function Community() {
                 className="w-full sm:w-auto"
               />
             </div>
+            <InstallApp tone="glass" className="mt-5 w-full sm:w-auto" />
 
             {/* On a computer, the phone camera is the quickest way in. */}
             <div className="mt-10 hidden items-center gap-5 md:flex">

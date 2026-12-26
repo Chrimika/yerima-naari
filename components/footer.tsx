@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { InstallApp } from "@/components/install-app";
 import {
   TIKTOK_HANDLE,
   TIKTOK_URL,
@@ -59,6 +60,7 @@ export function Footer() {
             Éveiller les consciences et transformer les mentalités du Grand Nord Cameroun, par la
             transmission du savoir, la culture et l&apos;éducation financière.
           </p>
+          <InstallApp className="mt-7 w-full max-w-sm" />
         </div>
 
         <nav aria-label="Liens du pied de page">
@@ -106,7 +108,12 @@ export function Footer() {
       </p>
 
       <div className="shell flex flex-col justify-between gap-2 border-t border-white/10 py-6 text-sm text-white/55 sm:flex-row">
-        <p>© {year} Yérima Na&apos;ari. Tous droits réservés.</p>
+        <p>
+          © {year} Yérima Na&apos;ari. Tous droits réservés.{" "}
+          <a href="/confidentialite" className="underline underline-offset-2 hover:text-orange-light">
+            Confidentialité
+          </a>
+        </p>
         <p>
           Un projet porté par <span className="font-semibold text-white/85">{PROMOTER}</span>
         </p>

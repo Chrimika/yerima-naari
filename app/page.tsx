@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/about";
 import { Community } from "@/components/community";
 import { Courage } from "@/components/courage";
@@ -11,6 +12,11 @@ import { Pillars } from "@/components/pillars";
 import { Ribbons } from "@/components/ribbons";
 import { StickyCta } from "@/components/sticky-cta";
 import { Trainings } from "@/components/trainings";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// The e-book price changes at the end of the promotion.
+export const revalidate = 300;
 
 export default function Home() {
   return (

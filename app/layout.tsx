@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Jost, Montserrat } from "next/font/google";
 import { PROMOTER, SITE_NAME, SITE_URL } from "@/lib/site";
 import { TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { Analytics } from "@/components/analytics";
 import "./globals.css";
 
 /* Charte : Futura en police principale (Jost en est l'équivalent libre), Montserrat en secondaire. */
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     description,
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
 };
 
 const jsonLd = {
@@ -71,7 +72,7 @@ const jsonLd = {
   description,
   logo: `${SITE_URL}/brand/logo-vertical.png`,
   sameAs: [TIKTOK_URL, WHATSAPP_GROUP_URL],
-  parentOrganization: { "@type": "Organization", name: PROMOTER },
+  founder: { "@type": "Person", name: PROMOTER },
   areaServed: "Grand Nord Cameroun",
   knowsLanguage: ["fr", "ff"],
 };
@@ -85,7 +86,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-cream text-ink font-sans">{children}</body>
+      <body className="min-h-full flex flex-col bg-cream text-ink font-sans">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

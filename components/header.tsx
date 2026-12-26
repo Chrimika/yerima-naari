@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
 import { Cta, GroupButton } from "@/components/ui";
+import { InstallApp } from "@/components/install-app";
 import { TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
 import { NAV } from "@/lib/content";
 import logo from "@/public/brand/logo-horizontal.png";
@@ -64,7 +65,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-4 py-2 text-sm font-semibold text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink"
+                className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink xl:px-4"
               >
                 {item.label}
               </a>
@@ -72,7 +73,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <GroupButton size="sm" sub="" className="hidden sm:inline-grid" />
+            <GroupButton size="sm" sub="" className="hidden whitespace-nowrap sm:inline-grid" />
             <a
               href={WHATSAPP_GROUP_URL}
               target="_blank"
@@ -161,6 +162,7 @@ export function Header() {
               sub="Les vidéos en Fulfulde"
               className="w-full"
             />
+            <InstallApp tone="glass" className="w-full" />
           </div>
         </div>
       </div>

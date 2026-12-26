@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// The browser never reads or writes the database: everything goes through the
+// API routes (Admin SDK), which check the admin's Google account.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -4,11 +4,12 @@
  */
 
 export const NAV = [
-  { href: "#mission", label: "Mission" },
-  { href: "#a-propos", label: "À propos" },
-  { href: "#ebooks", label: "E-books" },
-  { href: "#formations", label: "Formations" },
-  { href: "#faq", label: "Questions" },
+  { href: "/#mission", label: "Mission" },
+  { href: "/#a-propos", label: "À propos" },
+  { href: "/#ebooks", label: "E-books" },
+  { href: "/#formations", label: "Formations" },
+  { href: "/#faq", label: "Questions" },
+  { href: "/inscription", label: "S'inscrire" },
 ];
 
 /**
@@ -64,13 +65,10 @@ export type Ebook = {
   title: string;
   subtitle: string;
   status: "bientot" | "disponible";
-  /** Price in FCFA, only once the e-book is on sale (SasPay checkout, next step). */
-  priceFcfa?: number;
 };
 
 /**
- * E-book catalogue. While `status` is "bientot", the card invites visitors
- * to join the WhatsApp group to be told about the release.
+ * E-book catalogue. Price and promotion are in `lib/offer.ts`.
  */
 export const EBOOKS: Ebook[] = [
   {
@@ -126,7 +124,11 @@ export const FAQ = [
   },
   {
     q: "Quand sortira le premier e-book ?",
-    a: "Très bientôt. La date et le lien d'achat seront annoncés en premier dans le groupe WhatsApp.",
+    a: "Très bientôt. Vous pouvez déjà vous inscrire sur le site ; la sortie sera aussi annoncée dans le groupe WhatsApp.",
+  },
+  {
+    q: "Que comprend l'achat de l'e-book ?",
+    a: "L'e-book et un accompagnement offert : vous ne payez rien de plus pour être accompagné.",
   },
   {
     q: "Comment pourrai-je payer les e-books et formations ?",
@@ -134,6 +136,6 @@ export const FAQ = [
   },
   {
     q: "Qui porte le projet Yérima Na'ari ?",
-    a: "Yérima Na'ari, jeune Camerounais originaire du village de Na'ari. Le projet est porté par AMS Solutions.",
+    a: "Yérima Na'ari, jeune Camerounais originaire du village de Na'ari. Le projet est porté par M. AMS.",
   },
 ];

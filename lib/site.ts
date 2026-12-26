@@ -1,7 +1,7 @@
 export const SITE_NAME = "Yérima Na'ari";
 
 /** Promoter of the project, shown in the footer and structured data. */
-export const PROMOTER = "AMS Solutions";
+export const PROMOTER = "M. AMS";
 
 /**
  * Public URL of the site. Set NEXT_PUBLIC_SITE_URL once the domain is chosen;

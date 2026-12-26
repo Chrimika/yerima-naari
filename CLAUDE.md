@@ -1,6 +1,6 @@
 # Yérima Na'ari — site web
 
-Next.js 16 + Tailwind 4, sans base de données pour l'instant. Projet porté par **AMS Solutions**.
+Next.js 16 + Tailwind 4 + Firebase (Auth, Firestore) + SasPay. Projet porté par **M. AMS** (l'écrire ainsi).
 But : sensibiliser le Grand Nord Cameroun (éveil des consciences, éducation financière, Fulfulde de Garoua) et envoyer les visiteurs vers le **groupe WhatsApp**, puis vers les **e-books** et **formations** à venir.
 
 ## Charte graphique (PDF « Charte graphique Yérima Na'ari »)
@@ -27,9 +27,21 @@ But : sensibiliser le Grand Nord Cameroun (éveil des consciences, éducation fi
 - Next 16 : lire `node_modules/next/dist/docs/` avant d'écrire du code Next (`proxy.ts`, params `await`).
 - Ne jamais commiter `.env*`. Un push sur `main` = mise en production (dès que Vercel est branché).
 
-## Prochaine étape : vendre les e-books
-1. Dans `lib/content.ts`, passer l'e-book en `status: "disponible"` avec `priceFcfa` : le bouton devient « Commander l'e-book » (message WhatsApp), ce qui permet de vendre avant le paiement en ligne.
-2. Paiement SasPay comme X-Gen (`~/Desktop/x-gen/lib/saspay.ts`, `vault/Paiements.md`) : identité via le token Firebase, jamais le montant ou l'email du body, jamais de vraie session de paiement dans les tests.
+## Backend
+- Projet Firebase `yerima-a5279` (forfait Spark), Firestore en `europe-west1`, connexion Google seule, domaine `yerima-naari.vercel.app` autorisé. Fonctions Vercel en `cdg1` (`vercel.json`).
+- Pages : `/` (accueil), `/inscription` (formulaire), `/confidentialite`, `/admin` (inscrits + visites).
+- Formulaire en 4 étapes, adapté du formulaire d'adhésion d'exemple fourni : champs dans `lib/registration.ts`. La page, la validation, l'admin et l'export CSV suivent cette liste.
+- Solde et retraits : solde = inscriptions `paid` − retraits `paid` (rien de stocké). Seul le porteur du projet demande (minimum 3 000), seul le gestionnaire du site valide après avoir envoyé l'argent à la main (`lib/wallet.ts`, `app/api/admin/retraits`). Une seule demande en attente à la fois. E-mail au gestionnaire seulement si `RESEND_API_KEY` est défini.
+- Offre : `lib/offer.ts` (3 000 FCFA jusqu'au 31 janvier 2027 à minuit, puis 5 000 ; `SALES_OPEN` ; texte Fulfulde de l'accompagnement, masqué tant qu'il est vide).
+- Routes : `/api/inscription`, `/api/payments/verify`, `/api/webhooks/saspay`, `/api/track`, `/api/admin/{inscrits,visites}`. Code serveur dans `lib/server/`.
+- Admin : connexion Google, deux comptes seulement (`lib/server/admin-auth.ts`), vérifiés par chaque route.
+- Firestore : `registrations/{yeri_…}`, `analyticsDaily/{jour}`, `analyticsEvents`. Aucun accès client (`firestore.rules`). **firebase-admin reste en v13** (la v14 casse sur Vercel).
+- Paiement : montant recalculé côté serveur, statut toujours relu chez SasPay. Jamais de vraie session de paiement dans les tests.
+- Application installable : `app/manifest.ts`, `public/sw.js` (sans cache), `components/install-app.tsx`.
+- Variables d'environnement : `.env.example`. Clé de service : `node scripts/env-from-key.mjs <clé.json>`.
+
+## Prochaine étape : ouvrir les ventes
+Quand le document de l'e-book est reçu : titre dans `lib/content.ts`, décider de la remise du fichier, poser `SASPAY_API_KEY` sur Vercel, puis passer `SALES_OPEN` à `true`.
 
 ## Commandes
 `npm run dev` (port 3100, `.claude/launch.json`) · `npm run build` · `npm run lint`
