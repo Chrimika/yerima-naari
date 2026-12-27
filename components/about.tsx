@@ -4,15 +4,13 @@ import { WovenStrip } from "@/components/art";
 import { TikTokIcon } from "@/components/icons";
 import { SectionLabel } from "@/components/ui";
 import { TIKTOK_HANDLE, TIKTOK_URL } from "@/lib/contact";
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, PORTRAIT } from "@/lib/photos";
 import { PROMOTER } from "@/lib/site";
-import logoVerticalLight from "@/public/brand/logo-vertical-light.png";
-import monogramWhite from "@/public/brand/monogram-white.png";
 
 const FACTS = [
   { icon: MapPin, label: "Ses racines", text: "Le village de Na'ari, Grand Nord" },
   { icon: Languages, label: "Sa langue", text: "Le Fulfulde de Garoua" },
-  { icon: Building2, label: "Le porteur", text: PROMOTER },
+  { icon: Building2, label: "Aussi connu comme", text: PROMOTER },
 ];
 
 export function About() {
@@ -32,25 +30,19 @@ export function About() {
       </div>
 
       <div className="shell grid items-center gap-14 pb-24 pt-10 sm:pb-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        {/* composed frame, with the curve of the business card */}
+        {/* his portrait, framed like the business card */}
         <div className="reveal relative mx-auto w-full max-w-[26rem]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] bg-teal-grad">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] bg-night">
+            <Image src={PORTRAIT.src} alt={PORTRAIT.alt} fill sizes="(min-width: 1024px) 26rem, 100vw" placeholder="blur" className="object-cover object-top" />
+            {/* the curve of the business card, in the corner */}
             <svg viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" aria-hidden>
-              <path d="M400 20 C250 130 250 370 400 480 Z" fill="var(--orange-light)" />
-              <path d="M400 56 C292 160 292 340 400 444 Z" fill="var(--orange)" />
-              <path d="M372 0 C202 140 202 360 372 500" stroke="#fff" strokeWidth="3" fill="none" />
+              <path d="M400 236 C312 318 312 426 352 500 L400 500 Z" fill="var(--orange)" />
+              <path d="M400 206 C290 312 290 430 328 500" stroke="#fff" strokeWidth="3" fill="none" />
             </svg>
-            <Image
-              src={monogramWhite}
-              alt=""
-              aria-hidden
-              className="absolute -bottom-10 -left-14 w-72 h-auto opacity-[0.08]"
-            />
-            <Image
-              src={logoVerticalLight}
-              alt="Logo Yérima Na'ari"
-              className="absolute left-[8%] top-1/2 w-[60%] h-auto -translate-y-1/2"
-            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/80 to-transparent px-6 pb-14 pt-24">
+              <p className="font-display text-3xl font-bold leading-tight">Yérima Na&apos;ari</p>
+              <p className="mt-1 text-sm font-semibold text-orange-light">{PROMOTER}</p>
+            </div>
             <div className="absolute inset-x-0 bottom-0 bg-night/70 py-2">
               <WovenStrip id="woven-about" />
             </div>

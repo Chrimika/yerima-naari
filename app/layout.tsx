@@ -72,7 +72,7 @@ const jsonLd = {
   description,
   logo: `${SITE_URL}/brand/logo-vertical.png`,
   sameAs: [TIKTOK_URL, FACEBOOK_URL, WHATSAPP_GROUP_URL],
-  founder: { "@type": "Person", name: PROMOTER },
+  founder: { "@type": "Person", name: PROMOTER, alternateName: SITE_NAME, image: `${SITE_URL}/photos/yerima.jpg` },
   areaServed: "Grand Nord Cameroun",
   knowsLanguage: ["fr", "ff"],
 };

@@ -73,13 +73,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <GroupButton size="sm" sub="" className="hidden whitespace-nowrap sm:inline-grid" />
+            <GroupButton size="sm" sub="" className="hidden whitespace-nowrap sm:inline-grid lg:hidden xl:inline-grid" />
             <a
               href={WHATSAPP_GROUP_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Rejoindre le groupe WhatsApp"
-              className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white sm:hidden"
+              className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white sm:hidden lg:grid xl:hidden"
             >
               <WhatsAppIcon className="h-5 w-5" />
             </a>

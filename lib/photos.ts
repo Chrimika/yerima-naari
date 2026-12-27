@@ -13,6 +13,13 @@ import sourire from "@/public/photos/sourire.jpg";
 import artisans from "@/public/photos/artisans.jpg";
 import ordinateurs from "@/public/photos/ordinateurs.jpg";
 import mora from "@/public/photos/mora.jpg";
+import yerima from "@/public/photos/yerima.jpg";
+
+/**
+ * Yérima Na'ari himself (M. AMS), photo given by the project on 27 Dec 2026.
+ * Not an illustration photo, so it stays out of PHOTOS (credits and disclaimer).
+ */
+export const PORTRAIT = { src: yerima, alt: "Yérima Na'ari (M. AMS), souriant, en tenue blanche" } as const;
 
 export const PHOTOS = {
   puits: {

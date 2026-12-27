@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { CheckCheck, ChevronLeft } from "lucide-react";
+import { Avatar } from "@/components/avatar";
 import { FacebookIcon, TikTokIcon } from "@/components/icons";
 import { InstallApp } from "@/components/install-app";
 import { Cta, GroupButton } from "@/components/ui";
 import { FACEBOOK_URL, TIKTOK_FOLLOWERS, TIKTOK_URL } from "@/lib/contact";
 import { UI } from "@/lib/fulfulde";
-import monogramWhite from "@/public/brand/monogram-white.png";
 import qr from "@/public/brand/qr-whatsapp.svg";
 
 /** Illustration of what arrives in the group (not real messages: marked "Aperçu"). */
@@ -28,9 +28,7 @@ function ChatPhone() {
       <div className="relative rounded-[2.6rem] border-[7px] border-[#10131a] bg-[#efe7dc] shadow-[0_50px_80px_-30px_rgb(60_25_0/0.8)]">
         <div className="flex items-center gap-3 rounded-t-[2.15rem] bg-teal-deep px-3 py-4 text-white">
           <ChevronLeft aria-hidden className="h-5 w-5 opacity-70" />
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-orange-grad">
-            <Image src={monogramWhite} alt="" aria-hidden className="h-auto w-5" />
-          </span>
+          <Avatar className="h-10 w-10" alt="" />
           <span className="leading-tight">
             <span className="block text-sm font-bold">Yérima Na&apos;ari</span>
             <span className="block text-[0.7rem] text-white/70">Groupe WhatsApp</span>

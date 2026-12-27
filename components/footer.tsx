@@ -127,7 +127,7 @@ export function Footer() {
       <details className="shell pb-5 text-xs leading-relaxed text-white/55">
         <summary className="cursor-pointer py-2 font-semibold">Crédits photos</summary>
         <p className="mt-1">
-          Photos d&apos;illustration, recadrées et redimensionnées. Les personnes photographiées ne sont
+          Photos d&apos;illustration, recadrées et redimensionnées. Les personnes de ces photos ne sont
           pas liées à Yérima Na&apos;ari.
         </p>
         <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">

@@ -9,6 +9,7 @@ export const NAV = [
   { href: "/#ebooks", label: "E-books" },
   { href: "/#formations", label: "Formations" },
   { href: "/#faq", label: "Questions" },
+  { href: "/ff", label: "Fulfulde" },
   { href: "/inscription", label: "S'inscrire" },
 ];
 
@@ -129,6 +130,6 @@ export const FAQ = [
   },
   {
     q: "Qui porte le projet Yérima Na'ari ?",
-    a: "Yérima Na'ari, jeune Camerounais originaire du village de Na'ari. Le projet est porté par M. AMS.",
+    a: "C'est M. AMS, connu sous le nom de Yérima Na'ari : un Camerounais originaire du village de Na'ari. Il porte lui-même le projet.",
   },
 ];

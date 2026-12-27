@@ -1,37 +1,53 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { Swoosh, WovenStrip, WovenStripVertical } from "@/components/art";
 import { TikTokIcon } from "@/components/icons";
 import { Cta, GroupButton } from "@/components/ui";
 import { TIKTOK_FOLLOWERS, TIKTOK_HANDLE, TIKTOK_LIKES, TIKTOK_URL } from "@/lib/contact";
-import { PHOTOS } from "@/lib/photos";
+import { PORTRAIT } from "@/lib/photos";
+import { PROMOTER } from "@/lib/site";
 import { ebookPrice, formatFcfa, isPromo, PROMO_END_LABEL } from "@/lib/offer";
 
 const delay = (s: number) => ({ "--delay": `${s}s` }) as React.CSSProperties;
 
-/** First screen: the photo of a mother drawing water, the promise, the two actions. */
+/** First screen: his face, the promise, the two actions. */
 export function Hero() {
   return (
     <section className="relative isolate bg-night text-white">
       <div className="lg:grid lg:min-h-[min(100svh,58rem)] lg:grid-cols-[1.12fr_0.88fr]">
-        {/* Photo: on top on phones, right half on computers. */}
+        {/* His portrait: on top on phones, right half on computers. */}
         <div className="relative h-[56svh] max-h-[36rem] min-h-[22rem] lg:order-2 lg:h-auto lg:max-h-none">
-          <Image
-            src={PHOTOS.puits.src}
-            alt={PHOTOS.puits.alt}
-            fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            placeholder="blur"
-            loading="eager"
-            fetchPriority="high"
-            className="object-cover object-[50%_20%] lg:object-[50%_30%]"
-          />
+          <div className="absolute inset-x-0 bottom-0 top-[4.75rem] lg:top-[5.5rem]">
+            <Image
+              src={PORTRAIT.src}
+              alt={PORTRAIT.alt}
+              fill
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              placeholder="blur"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-top"
+            />
+            {/* the studio backdrop melts into the night of the page */}
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(90%_85%_at_50%_36%,transparent_46%,var(--night)_100%)]" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-night to-transparent" />
+          </div>
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-night via-night/65 to-transparent lg:hidden" />
           <WovenStripVertical id="woven-seam" className="absolute inset-y-0 left-0 hidden lg:block" />
           <Quote className="rise absolute bottom-12 -left-14 hidden w-[20rem] lg:block xl:-left-20 xl:w-[22rem]" />
         </div>
 
         <div className="relative z-10 -mt-28 flex flex-col justify-center px-5 pb-14 sm:px-8 lg:order-1 lg:mt-0 lg:pb-20 lg:pl-[max(2rem,calc((100vw-77.5rem)/2+2rem))] lg:pr-24 lg:pt-32 lg:weave-bg">
+          <p className="rise mb-4 flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-full border border-white/25 bg-night/75 px-3.5 py-2 backdrop-blur">
+              <strong className="font-semibold">Yérima Na&apos;ari</strong> <span className="text-white/65">· {PROMOTER}</span>
+            </span>
+            <Link href="/ff" lang="ff" className="rounded-full bg-orange-light px-4 py-2 font-bold transition-transform hover:-translate-y-0.5">
+              En fulfulde
+            </Link>
+          </p>
+
           <h1 className="rise text-[clamp(3.1rem,1rem+8vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.035em] lg:text-[clamp(3.6rem,0.5rem+5vw,6rem)]">
             La pauvreté n&apos;est pas une{" "}
             <span className="relative inline-block text-orange-light">
@@ -108,7 +124,7 @@ function Quote({ className = "" }: { className?: string }) {
       </p>
       <figcaption className="mt-3 flex items-center gap-2 text-xs font-bold text-orange">
         <span className="h-px w-6 bg-orange" />
-        Yérima Na&apos;ari
+        Yérima Na&apos;ari · {PROMOTER}
       </figcaption>
     </figure>
   );

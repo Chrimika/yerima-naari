@@ -7,6 +7,8 @@ import { RegistrationForm } from "@/components/registration-form";
 import { SubHeader } from "@/components/sub-header";
 import { ebookPrice, SALES_OPEN } from "@/lib/offer";
 import { SLOGAN } from "@/lib/fulfulde";
+import { Avatar } from "@/components/avatar";
+import { TIKTOK_URL } from "@/lib/contact";
 import { saspayConfigured } from "@/lib/server/saspay";
 
 export const metadata: Metadata = {
@@ -37,6 +39,17 @@ export default function InscriptionPage() {
           <p lang="ff" className="mt-4 font-display text-xl font-semibold leading-snug text-teal-dark">
             {SLOGAN.ff}
           </p>
+
+          <div className="mt-6 flex items-center gap-4 rounded-[1.5rem] border border-line bg-white p-3 pr-5">
+            <Avatar className="h-20 w-20" />
+            <p className="text-sm leading-snug">
+              <strong className="block font-display text-lg leading-tight">Yérima Na&apos;ari · M. AMS</strong>
+              <span className="mt-1 block text-muted">L&apos;auteur du livre.</span>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-semibold text-teal-dark underline underline-offset-2">
+                Voir ses vidéos
+              </a>
+            </p>
+          </div>
 
           <div className="grain mt-8 overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-8">
             <Image

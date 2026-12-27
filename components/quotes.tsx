@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/avatar";
 import { TikTokIcon } from "@/components/icons";
 import { TIKTOK_HANDLE, TIKTOK_URL } from "@/lib/contact";
 import { QUOTES, UI } from "@/lib/fulfulde";
@@ -15,10 +16,15 @@ const TONES = [
 export function Quotes() {
   return (
     <section id="paroles" className="anchor shell py-20 sm:py-28">
-      <p className="slashes text-ink">
-        <span lang="ff">{UI.words.ff}</span>
-      </p>
-      <h2 className="display-lg mt-6 font-bold">{UI.words.fr}</h2>
+      <div className="flex items-center gap-4 sm:gap-7">
+        <Avatar className="h-20 w-20 shadow-[0_18px_30px_-18px_rgb(20_35_58/0.7)] ring-4 ring-white sm:h-32 sm:w-32" />
+        <div>
+          <p className="slashes text-ink">
+            <span lang="ff">{UI.words.ff}</span>
+          </p>
+          <h2 className="display-lg mt-3 font-bold">{UI.words.fr}</h2>
+        </div>
+      </div>
 
       <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
         {QUOTES.map((q, i) => {

@@ -10,9 +10,9 @@ import { SubHeader } from "@/components/sub-header";
 import { Cta, GroupButton } from "@/components/ui";
 import { FACEBOOK_URL, TIKTOK_URL, whatsappUrl } from "@/lib/contact";
 import { FATHERS_HOUSE, KEEP_GOING, SLOGAN, STEPS_FF, UI, WHERE_FROM, type Pair } from "@/lib/fulfulde";
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, PORTRAIT } from "@/lib/photos";
 
-/** The site in Fulfulde, French underneath. Not linked or indexed until a speaker has proofread it. */
+/** The site in Fulfulde, French underneath. Linked, but kept out of search engines until a speaker has proofread it. */
 export const metadata: Metadata = {
   title: "Fulfulde",
   description: SLOGAN.ff,
@@ -44,11 +44,15 @@ export default function FulfuldePage() {
       <main className="flex-1">
         <section className="relative isolate overflow-hidden bg-night text-white">
           <div className="lg:grid lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="relative h-[46svh] min-h-[18rem] lg:order-2 lg:h-auto">
-              <Image src={PHOTOS.puits.src} alt={PHOTOS.puits.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" placeholder="blur" loading="eager" className="object-cover object-[50%_20%]" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night to-transparent lg:bg-gradient-to-r lg:via-transparent" />
+            <div className="relative h-[46svh] min-h-[20rem] lg:order-2 lg:h-auto">
+              <Image src={PORTRAIT.src} alt={PORTRAIT.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" placeholder="blur" loading="eager" className="object-cover object-top" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(90%_90%_at_50%_34%,transparent_46%,var(--night)_100%)]" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent" />
             </div>
             <div className="relative -mt-20 px-5 pb-14 sm:px-8 lg:mt-0 lg:py-24 lg:pl-[max(2rem,calc((100vw-77.5rem)/2+2rem))]">
+              <p className="mb-4 inline-block rounded-full border border-white/25 bg-night/75 px-3.5 py-2 text-sm backdrop-blur">
+                <strong className="font-semibold">Yérima Na&apos;ari</strong> <span className="text-white/65">· M. AMS</span>
+              </p>
               <h1 className="text-[clamp(2.1rem,1rem+5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em]">
                 {ff(SLOGAN.ff)}
               </h1>
@@ -57,6 +61,12 @@ export default function FulfuldePage() {
                 <Cta href="/inscription" icon={<BookOpen />} title={ff(UI.buy.ff)} sub={UI.buy.fr} className="w-full" />
                 <GroupButton tone="glass" title={ff(UI.join.ff)} sub={UI.join.fr} className="w-full" />
               </div>
+              <p className="mt-5 text-sm text-white/60">
+                Page en fulfulde en cours de relecture.{" "}
+                <a href={whatsappUrl("Page en fulfulde : j'ai une correction à proposer : ")} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  Une faute&nbsp;? Écrivez-nous.
+                </a>
+              </p>
             </div>
           </div>
           <WovenStrip id="woven-ff" />
@@ -65,6 +75,9 @@ export default function FulfuldePage() {
         <section className="shell grid gap-10 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-10 lg:self-start">
             <Line text={name} className="font-display text-3xl font-bold leading-tight sm:text-5xl" />
+            <div className="relative mt-8 hidden aspect-[4/5] overflow-hidden rounded-b-[2rem] rounded-t-full lg:block">
+              <Image src={PHOTOS.puits.src} alt={PHOTOS.puits.alt} fill sizes="28rem" placeholder="blur" className="object-cover" />
+            </div>
           </div>
           <div className="grid gap-8">
             {story.map((p) => (
