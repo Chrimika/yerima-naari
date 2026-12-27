@@ -6,6 +6,7 @@ import { PriceTag } from "@/components/price-tag";
 import { RegistrationForm } from "@/components/registration-form";
 import { SubHeader } from "@/components/sub-header";
 import { ebookPrice, SALES_OPEN } from "@/lib/offer";
+import { SLOGAN } from "@/lib/fulfulde";
 import { saspayConfigured } from "@/lib/server/saspay";
 
 export const metadata: Metadata = {
@@ -33,6 +34,9 @@ export default function InscriptionPage() {
           <h1 className="display-md mt-5 font-bold">
             Payez l&apos;e-book, <span className="text-orange-grad">l&apos;accompagnement est offert</span>
           </h1>
+          <p lang="ff" className="mt-4 font-display text-xl font-semibold leading-snug text-teal-dark">
+            {SLOGAN.ff}
+          </p>
 
           <div className="grain mt-8 overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-8">
             <Image

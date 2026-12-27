@@ -4,7 +4,8 @@ import { PriceTag } from "@/components/price-tag";
 import { BookOpen, Check, Clock, CreditCard, Smartphone } from "lucide-react";
 import { EbookCover } from "@/components/ebook-cover";
 import { Cta, keepHyphens, SectionLabel } from "@/components/ui";
-import { EBOOKS, EBOOK_STEPS, type Ebook } from "@/lib/content";
+import { EBOOKS, type Ebook } from "@/lib/content";
+import { STEPS_FF } from "@/lib/fulfulde";
 import { SALES_OPEN } from "@/lib/offer";
 import { saspayConfigured } from "@/lib/server/saspay";
 import monogram from "@/public/brand/monogram.png";
@@ -60,10 +61,13 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
 
         <p className="slashes mt-9 text-white/80">Les six étapes du livre</p>
         <ol className="mt-4 border-t border-white/12">
-          {EBOOK_STEPS.map((t, i) => (
-            <li key={t} className="flex items-baseline gap-4 border-b border-white/12 py-3.5">
+          {STEPS_FF.map((t, i) => (
+            <li key={t.ff} className="flex items-baseline gap-4 border-b border-white/12 py-3.5">
               <span className="font-display text-sm font-bold text-orange-light">0{i + 1}</span>
-              <span className="font-display text-lg font-medium leading-snug sm:text-xl">{t}</span>
+              <span>
+                <span lang="ff" className="block font-display text-lg font-semibold leading-snug sm:text-xl">{t.ff}</span>
+                <span className="mt-0.5 block text-sm text-white/60">{t.fr}</span>
+              </span>
             </li>
           ))}
         </ol>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { KEEP_GOING } from "@/lib/fulfulde";
 import { PHOTOS } from "@/lib/photos";
 
 const KEYS = ["Savoir", "Culture", "Autonomie"];
@@ -21,6 +22,10 @@ export function Courage() {
         <div className="reveal max-w-lg">
           <p className="display-md font-semibold">
             Le courage, nous l&apos;avons déjà. <span className="text-orange-light">Transmettons les clés.</span>
+          </p>
+          <p className="mt-6 border-l-4 border-orange-light pl-4">
+            <span lang="ff" className="block font-display text-2xl font-semibold leading-snug">{KEEP_GOING.ff}</span>
+            <span className="mt-1 block text-sm text-white/70">{KEEP_GOING.fr}</span>
           </p>
           <ul className="mt-7 flex flex-wrap gap-2">
             {KEYS.map((k) => (

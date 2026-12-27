@@ -1,16 +1,17 @@
 import Image from "next/image";
 import { CheckCheck, ChevronLeft } from "lucide-react";
-import { TikTokIcon } from "@/components/icons";
+import { FacebookIcon, TikTokIcon } from "@/components/icons";
 import { InstallApp } from "@/components/install-app";
 import { Cta, GroupButton } from "@/components/ui";
-import { TIKTOK_FOLLOWERS, TIKTOK_URL } from "@/lib/contact";
+import { FACEBOOK_URL, TIKTOK_FOLLOWERS, TIKTOK_URL } from "@/lib/contact";
+import { UI } from "@/lib/fulfulde";
 import monogramWhite from "@/public/brand/monogram-white.png";
 import qr from "@/public/brand/qr-whatsapp.svg";
 
 /** Illustration of what arrives in the group (not real messages: marked "Aperçu"). */
 const PREVIEW = [
   "Bienvenue 👋 Ici, on apprend ensemble, en Fulfulde.",
-  "📘 Le premier e-book arrive bientôt. L'annonce se fera ici.",
+  "📘 Le livre « Quitte la pauvreté, deviens quelqu'un qui possède » est disponible sur le site.",
   "🎓 L'ouverture des formations sera annoncée dans ce groupe.",
 ];
 
@@ -73,12 +74,16 @@ export function Community() {
             <h2 className="mt-6 text-[clamp(2.5rem,1.4rem+4.6vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em]">
               Ne restez pas seul. Rejoignez-nous.
             </h2>
+            <p className="mt-4 font-display text-2xl font-semibold text-white">
+              <span lang="ff">{UI.together.ff}</span>
+              <span className="mt-1 block text-base font-medium text-white/75">{UI.together.fr}</span>
+            </p>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90">
               Déjà <strong className="text-white">{TIKTOK_FOLLOWERS} personnes</strong> suivent Yérima
               Na&apos;ari sur TikTok. Sur WhatsApp, vous recevez tout en premier.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <GroupButton tone="paper" className="w-full sm:w-auto" />
               <Cta
                 href={TIKTOK_URL}
@@ -89,6 +94,7 @@ export function Community() {
                 sub="Les vidéos en Fulfulde"
                 className="w-full sm:w-auto"
               />
+              <Cta href={FACEBOOK_URL} external tone="glass" icon={<FacebookIcon />} title="Facebook" sub="Suivre la page" className="w-full sm:w-auto" />
             </div>
             <InstallApp tone="glass" className="mt-5 w-full sm:w-auto" />
 

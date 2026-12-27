@@ -7,6 +7,7 @@ import { GroupButton } from "@/components/ui";
 import { FIELDS, STEPS, validate, type Field, type Values } from "@/lib/registration";
 import { formatFcfa } from "@/lib/offer";
 import { EBOOK_FILES, PURCHASE_KEY, type EbookLang } from "@/lib/ebook";
+import { THANKS } from "@/lib/fulfulde";
 
 const inputClass =
   "w-full rounded-2xl border-2 bg-white px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/50 focus:border-teal";
@@ -158,7 +159,7 @@ function PaymentReturn({ reference }: { reference: string }) {
     },
     paid: {
       icon: <Check className="h-8 w-8" />,
-      title: "Paiement reçu, merci !",
+      title: `${THANKS} ! Paiement reçu`,
       text: "Téléchargez votre livre. Gardez le lien de cette page pour le retrouver. Nous vous écrirons sur WhatsApp pour votre accompagnement offert.",
     },
     registered: {

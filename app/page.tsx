@@ -9,6 +9,7 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Manifesto } from "@/components/manifesto";
 import { Pillars } from "@/components/pillars";
+import { Quotes } from "@/components/quotes";
 import { Ribbons } from "@/components/ribbons";
 import { StickyCta } from "@/components/sticky-cta";
 import { Trainings } from "@/components/trainings";
@@ -29,6 +30,7 @@ export default function Home() {
         <Pillars />
         <Courage />
         <About />
+        <Quotes />
         <Ebooks />
         <Trainings />
         <Community />

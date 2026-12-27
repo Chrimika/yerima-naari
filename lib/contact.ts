@@ -16,6 +16,9 @@ export const WHATSAPP_NUMBER_DISPLAY = "+237 678 990 261";
 export const TIKTOK_HANDLE = "@yerimanaari";
 export const TIKTOK_URL = "https://www.tiktok.com/@yerimanaari";
 
+/** Facebook page (link given on 27 Dec 2026, without its tracking parameters). */
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597020440990";
+
 /**
  * TikTok audience, read on the profile on 25 Dec 2026.
  * Update by hand when it grows (shown as social proof on the home page).

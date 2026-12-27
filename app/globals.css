@@ -560,3 +560,9 @@
     transition: none !important;
   }
 }
+
+/* Jost draws ɗ and ɓ badly: Fulfulde is set in the brand's second font, which has them. */
+[lang="ff"],
+[lang="ff"] * {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}

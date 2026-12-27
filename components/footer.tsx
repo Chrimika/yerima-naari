@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { SLOGAN } from "@/lib/fulfulde";
 import { ArrowUpRight } from "lucide-react";
-import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { FacebookIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons";
 import { InstallApp } from "@/components/install-app";
 import {
+  FACEBOOK_URL,
   TIKTOK_HANDLE,
   TIKTOK_URL,
   WHATSAPP_GROUP_URL,
@@ -35,6 +37,7 @@ export function Footer() {
   const follow = [
     { href: WHATSAPP_GROUP_URL, label: "Groupe WhatsApp", Icon: WhatsAppIcon },
     { href: TIKTOK_URL, label: `TikTok ${TIKTOK_HANDLE}`, Icon: TikTokIcon },
+    { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
     { href: whatsappUrl(), label: WHATSAPP_NUMBER_DISPLAY, Icon: WhatsAppIcon },
   ];
 
@@ -59,6 +62,9 @@ export function Footer() {
           <p className="mt-6 max-w-sm leading-relaxed text-white/65">
             Éveiller les consciences et transformer les mentalités du Grand Nord Cameroun, par la
             transmission du savoir, la culture et l&apos;éducation financière.
+          </p>
+          <p lang="ff" className="mt-5 max-w-sm font-display text-xl font-semibold leading-snug text-orange-light">
+            {SLOGAN.ff}
           </p>
           <InstallApp className="mt-7 w-full max-w-sm" />
         </div>

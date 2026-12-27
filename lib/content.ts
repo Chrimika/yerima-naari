@@ -80,16 +80,6 @@ export const EBOOKS: Ebook[] = [
   },
 ];
 
-/** The book's six steps, as written in its table of contents. */
-export const EBOOK_STEPS = [
-  "Comprendre d'où tu viens",
-  "Vaincre ta peur",
-  "Te prendre en main",
-  "Maîtriser ton argent",
-  "Grandir avec les autres",
-  "Bâtir et transmettre",
-];
-
 export type Training = {
   title: string;
   text: string;

@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { FacebookIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons";
 import { Cta, GroupButton } from "@/components/ui";
 import { InstallApp } from "@/components/install-app";
-import { TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { FACEBOOK_URL, TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
 import { NAV } from "@/lib/content";
 import logo from "@/public/brand/logo-horizontal.png";
 import logoLight from "@/public/brand/logo-horizontal-light.png";
@@ -162,6 +162,7 @@ export function Header() {
               sub="Les vidéos en Fulfulde"
               className="w-full"
             />
+            <Cta href={FACEBOOK_URL} external tone="glass" icon={<FacebookIcon />} title="Facebook" sub="La page Yérima Na'ari" className="w-full" />
             <InstallApp tone="glass" className="w-full" />
           </div>
         </div>

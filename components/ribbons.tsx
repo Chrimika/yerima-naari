@@ -1,10 +1,12 @@
-const TOP = ["Développement personnel", "Éducation financière", "Entrepreneuriat", "Patrimoine"];
-const BOTTOM = ["Culture du Grand Nord", "Fulfulde de Garoua", "Savoir", "Autonomie"];
+import { STEPS_FF } from "@/lib/fulfulde";
 
-function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+const TOP = ["Développement personnel", "Éducation financière", "Entrepreneuriat", "Patrimoine"];
+const BOTTOM = ["Eggou talakaakou", ...STEPS_FF.slice(1, 4).map((s) => s.ff), "Taa accu yahugo yeeso"];
+
+function Row({ items, reverse = false, lang }: { items: string[]; reverse?: boolean; lang?: string }) {
   // Two identical halves: the animation slides one half, then loops unnoticed.
   const half = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+    <ul lang={lang} className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {[...items, ...items].map((t, i) => (
         <li
           key={`${t}-${i}`}
@@ -30,7 +32,7 @@ export function Ribbons() {
   return (
     <div className="relative h-36 overflow-hidden sm:h-48">
       <div className="absolute left-[-6%] top-1/2 w-[112%] -translate-y-1/2 rotate-[3deg] bg-teal-deep py-3 text-white sm:py-4 sm:rotate-2">
-        <Row items={BOTTOM} reverse />
+        <Row items={BOTTOM} reverse lang="ff" />
       </div>
       <div className="absolute left-[-6%] top-1/2 w-[112%] -translate-y-1/2 -rotate-[3deg] bg-orange-grad py-3 text-white shadow-xl sm:py-4 sm:-rotate-2">
         <Row items={TOP} />
