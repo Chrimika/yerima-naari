@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Suspense } from "react";
-import { Check } from "lucide-react";
-import { PriceTag } from "@/components/price-tag";
 import { RegistrationForm } from "@/components/registration-form";
 import { SubHeader } from "@/components/sub-header";
-import { ebookPrice, SALES_OPEN } from "@/lib/offer";
+import { SALES_OPEN } from "@/lib/offer";
 import { SLOGAN } from "@/lib/fulfulde";
 import { Avatar } from "@/components/avatar";
 import { TIKTOK_URL } from "@/lib/contact";
 import { saspayConfigured } from "@/lib/server/saspay";
 
 export const metadata: Metadata = {
-  title: "Inscription",
-  description: "Le livre « Quitte la pauvreté, deviens quelqu'un qui possède » de Yérima Na'ari : l'accompagnement est offert.",
+  title: "Le livre",
+  description: "Le livre de Yérima Na'ari en français, fulfulde ou anglais : 3 000, 5 000 ou 7 000 FCFA. Accompagnement et groupe WhatsApp offerts.",
   alternates: { canonical: "/inscription" },
 };
 
-// The price changes at the end of the promotion.
 export const revalidate = 300;
-
-const INCLUDED = [
-  "Le livre « Quitte la pauvreté, deviens quelqu'un qui possède », en PDF (français et anglais)",
-  "L'accompagnement offert, sans rien payer de plus",
-];
 
 export default function InscriptionPage() {
   const salesOpen = SALES_OPEN && saspayConfigured();
@@ -32,9 +23,9 @@ export default function InscriptionPage() {
       <SubHeader />
       <main className="shell grid flex-1 gap-10 py-10 sm:py-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-8 lg:self-start">
-          <p className="slashes">Inscription</p>
+          <p className="slashes">Le livre</p>
           <h1 className="display-md mt-5 font-bold">
-            Payez l&apos;e-book, <span className="text-orange-grad">l&apos;accompagnement est offert</span>
+            Choisissez votre langue, <span className="text-orange-grad">l&apos;accompagnement est offert</span>
           </h1>
           <p lang="ff" className="mt-4 font-display text-xl font-semibold leading-snug text-teal-dark">
             {SLOGAN.ff}
@@ -51,27 +42,9 @@ export default function InscriptionPage() {
             </p>
           </div>
 
-          <div className="grain mt-8 overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-8">
-            <Image
-              src="/ebook/couverture-fr.jpg"
-              alt="Couverture du livre « Quitte la pauvreté, deviens quelqu'un qui possède »"
-              width={875}
-              height={1240}
-              sizes="9rem"
-              className="mb-6 h-auto w-36 rounded-lg shadow-2xl"
-            />
-            <PriceTag />
-            <ul className="mt-6 grid gap-3 border-t border-white/15 pt-6">
-              {INCLUDED.map((line) => (
-                <li key={line} className="flex gap-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-orange-light">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="mt-6 leading-relaxed">
+            Six étapes, dix chapitres, un exercice par chapitre, un cahier et un plan de trente jours.
+          </p>
           <p className="mt-5 text-sm leading-relaxed text-muted">
             Environ 3 minutes. Vos réponses restent confidentielles.
           </p>
@@ -86,7 +59,7 @@ export default function InscriptionPage() {
         </div>
 
         <Suspense fallback={<div className="min-h-[40rem] rounded-[2rem] border border-line bg-white/70" />}>
-          <RegistrationForm price={ebookPrice()} salesOpen={salesOpen} />
+          <RegistrationForm salesOpen={salesOpen} />
         </Suspense>
       </main>
       <div className="brand-band" />

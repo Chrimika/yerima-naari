@@ -1,12 +1,15 @@
-import { firebaseConfigured } from "@/lib/server/firebase-admin";
+import { db, firebaseConfigured } from "@/lib/server/firebase-admin";
+import { readGroupLink } from "@/lib/server/group";
 import { clientIp, limited } from "@/lib/server/limit";
-import { reconcile, REFERENCE_RE } from "@/lib/server/registrations";
+import { reconcile, REFERENCE_RE, REGISTRATIONS } from "@/lib/server/registrations";
+import { purchaseOf } from "@/lib/offer";
 
 export const maxDuration = 60;
 
 /**
  * POST /api/payments/verify { reference } — called by the return page.
- * The reference is unguessable and the answer is only the payment status.
+ * The reference is unguessable: it is the buyer's key. Once paid, the answer
+ * says what was bought and gives the group invite link.
  */
 export async function POST(request: Request) {
   if (!firebaseConfigured()) return Response.json({ status: "error" }, { status: 503 });
@@ -17,7 +20,10 @@ export async function POST(request: Request) {
   const reference = typeof body?.reference === "string" ? body.reference : "";
   if (!REFERENCE_RE.test(reference)) return Response.json({ status: "not_found" }, { status: 400 });
   try {
-    return Response.json({ status: await reconcile(reference, "return") });
+    const status = await reconcile(reference, "return");
+    if (status !== "paid") return Response.json({ status });
+    const registration = (await db().collection(REGISTRATIONS).doc(reference).get()).data() ?? {};
+    return Response.json({ status, ...purchaseOf(registration), groupUrl: await readGroupLink() });
   } catch (error) {
     console.error("[verify]", error);
     return Response.json({ status: "error" }, { status: 500 });

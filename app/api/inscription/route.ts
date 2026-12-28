@@ -4,16 +4,17 @@ import { db, firebaseConfigured } from "@/lib/server/firebase-admin";
 import { clientIp, limited } from "@/lib/server/limit";
 import { createCheckout, payerCountry, saspayConfigured } from "@/lib/server/saspay";
 import { REGISTRATIONS, type Registration } from "@/lib/server/registrations";
-import { fullName, validate } from "@/lib/registration";
-import { ebookPrice, SALES_OPEN } from "@/lib/offer";
+import { FIELDS, fullName, GROUP_FIELDS, validate } from "@/lib/registration";
+import { bookPrice, GROUP_PRICE_FCFA, parseLangs, SALES_OPEN, type Product } from "@/lib/offer";
+import { EBOOK_FILES } from "@/lib/ebook";
 
 export const maxDuration = 60;
 
 const fail = (status: number, error: string, extra: object = {}) => Response.json({ error, ...extra }, { status });
 
 /**
- * POST /api/inscription — public. Saves the form and, when sales are open,
- * returns a SasPay payment page.
+ * POST /api/inscription — public. Saves the form (book, or group access alone)
+ * and, when sales are open, returns a SasPay payment page.
  *
  * Every field is re-validated here; the price is the server's (the body amount
  * is only compared with it); the return URL stays on our own site.
@@ -36,7 +37,11 @@ export async function POST(request: Request) {
     // Honeypot: a field people never see. Bots fill it.
     if (body.website) return Response.json({ reference: "", checkoutUrl: null });
 
-    const { values, errors } = validate(body);
+    const product: Product = body.product === "group" ? "group" : "book";
+    const langs = product === "book" ? parseLangs(body.versions) : [];
+    if (product === "book" && !langs.length) return fail(400, "Choisissez au moins une version du livre.");
+
+    const { values, errors } = validate(body, product === "group" ? GROUP_FIELDS : FIELDS);
     const phone = parsePhoneNumberFromString(values.whatsapp || "", "CM");
     if (!errors.whatsapp && !phone?.isValid()) errors.whatsapp = "Numéro WhatsApp invalide.";
     if (Object.keys(errors).length) return fail(400, "Vérifiez les champs signalés.", { errors });
@@ -45,7 +50,7 @@ export async function POST(request: Request) {
     if (body.consent !== true) return fail(400, "Cochez la case pour continuer.");
 
     // Never charge (or promise) an amount the visitor did not see.
-    const amount = ebookPrice();
+    const amount = product === "group" ? GROUP_PRICE_FCFA : bookPrice(langs.length);
     if (Number(body.amount) !== amount) {
       return fail(409, "Le prix a changé. Rechargez la page pour voir le nouveau montant.");
     }
@@ -58,6 +63,8 @@ export async function POST(request: Request) {
     const registration: Registration = {
       reference,
       answers: values,
+      product,
+      ...(product === "book" && { langs }),
       amount,
       currency: payer.currency,
       status: pay ? "pending" : "registered",
@@ -68,7 +75,7 @@ export async function POST(request: Request) {
     await doc.set(registration);
     if (!pay) return Response.json({ reference, checkoutUrl: null });
 
-    const returnUrl = new URL("/inscription", new URL(request.url).origin);
+    const returnUrl = new URL(product === "group" ? "/groupe" : "/inscription", new URL(request.url).origin);
     returnUrl.searchParams.set("ref", reference);
     try {
       const session = await createCheckout({
@@ -77,7 +84,10 @@ export async function POST(request: Request) {
         country: payer.country,
         customer_email: values.email,
         customer_name: fullName(values),
-        description: "E-book Yérima Na'ari et accompagnement offert",
+        description:
+          product === "group"
+            ? "Accès au groupe WhatsApp Yérima Na'ari"
+            : `Livre Yérima Na'ari (${langs.map((l) => EBOOK_FILES[l].inFrench).join(", ")}) et accompagnement offert`,
         return_url: returnUrl.toString(),
         metadata: { reference, kind: "yerima" },
       });

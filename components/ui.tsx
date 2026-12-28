@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
-import { WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { formatFcfa, GROUP_PRICE_FCFA } from "@/lib/offer";
 
 const TONES = { orange: "cta-orange", paper: "cta-paper", glass: "cta-glass" } as const;
 
@@ -47,13 +47,13 @@ export function Cta({
   );
 }
 
-/** The main call to action: join the WhatsApp group. */
+/** Access to the WhatsApp group: paid, so it goes through our own page. */
 export function GroupButton({
   title = "Rejoindre le groupe",
-  sub = "Sur WhatsApp, en Fulfulde",
+  sub = `WhatsApp, ${formatFcfa(GROUP_PRICE_FCFA)}`,
   ...look
 }: Look & { title?: React.ReactNode; sub?: React.ReactNode }) {
-  return <Cta href={WHATSAPP_GROUP_URL} external icon={<WhatsAppIcon />} title={title} sub={sub} {...look} />;
+  return <Cta href="/groupe" icon={<WhatsAppIcon />} title={title} sub={sub} {...look} />;
 }
 
 /** Stops "e-book" from breaking across two lines. */

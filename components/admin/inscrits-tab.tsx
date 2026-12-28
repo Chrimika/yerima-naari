@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, RefreshCw, Search } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { Chip, formatDate, Stat, type AdminFetch } from "@/components/admin/ui";
-import { FIELDS, fullName, STEPS } from "@/lib/registration";
-import { formatFcfa } from "@/lib/offer";
+import { FIELDS, fullName, GROUP_FIELDS, STEPS } from "@/lib/registration";
+import { formatFcfa, purchaseOf } from "@/lib/offer";
+import { EBOOK_FILES } from "@/lib/ebook";
 import type { Registration } from "@/lib/server/registrations";
 
 const STATUS: Record<Registration["status"], { label: string; className: string }> = {
@@ -18,6 +19,13 @@ const STATUS: Record<Registration["status"], { label: string; className: string 
 
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
+/** "Livre : Français, Fulfulde" or "Groupe seul". */
+function boughtLabel(r: Registration) {
+  const { product, langs } = purchaseOf(r);
+  return product === "group" ? "Groupe seul" : `Livre : ${langs.map((l) => EBOOK_FILES[l].label).join(", ")}`;
+}
+const isBook = (r: Registration) => purchaseOf(r).product === "book";
+
 /** A cell starting with = + - @ would be run as a formula by a spreadsheet. */
 const csvCell = (v: unknown) => {
   const s = String(v ?? "");
@@ -25,10 +33,11 @@ const csvCell = (v: unknown) => {
 };
 
 function exportCsv(rows: Registration[]) {
-  const head = ["Date", "Statut", "Montant", "Livré", ...FIELDS.map((f) => f.short ?? f.label)];
+  const head = ["Date", "Statut", "Achat", "Montant", "Livré", ...FIELDS.map((f) => f.short ?? f.label)];
   const lines = rows.map((r) => [
     formatDate(r.createdAt),
     STATUS[r.status]?.label ?? r.status,
+    boughtLabel(r),
     r.amount,
     r.delivered ? "oui" : "non",
     ...FIELDS.map((f) => r.answers[f.name]),
@@ -80,7 +89,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
     return (rows ?? []).filter((r) => {
       if (filter === "paid" && r.status !== "paid") return false;
       if (filter === "unpaid" && r.status === "paid") return false;
-      if (filter === "todo" && (r.status !== "paid" || r.delivered)) return false;
+      if (filter === "todo" && (r.status !== "paid" || r.delivered || !isBook(r))) return false;
       if (!q) return true;
       // Both name orders: the database does not keep the fields in form order.
       const { firstName, lastName } = r.answers;
@@ -100,7 +109,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
         <Stat label="Inscrits" value={rows.length} />
         <Stat label="Payés" value={paid.length} />
         <Stat label="Encaissé (FCFA)" value={paid.reduce((s, r) => s + r.amount, 0).toLocaleString("fr-FR")} />
-        <Stat label="Livres à remettre" value={paid.filter((r) => !r.delivered).length} />
+        <Stat label="Livres à remettre" value={paid.filter((r) => !r.delivered && isBook(r)).length} />
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -145,6 +154,9 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
                 <p className="text-sm text-muted">
                   {r.answers.city} · {formatDate(r.createdAt)}
                 </p>
+                <p className="mt-0.5 text-sm font-semibold text-teal-dark">
+                  {boughtLabel(r)} · {formatFcfa(r.amount)}
+                </p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATUS[r.status]?.className}`}>
                 {STATUS[r.status]?.label ?? r.status}
@@ -163,11 +175,11 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
             <details className="mt-3">
               <summary className="cursor-pointer text-sm font-semibold text-teal-dark">Toutes les réponses</summary>
               <div className="mt-3 grid gap-5 text-sm">
-                {STEPS.map((step, i) => (
+                {STEPS.map((step, i) => (isBook(r) || i === 0) && (
                   <section key={step.title}>
                     <h3 className="font-bold text-teal-dark">{step.title}</h3>
                     <dl className="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                      {FIELDS.filter((f) => f.step === i).map((f) => (
+                      {(isBook(r) ? FIELDS.filter((f) => f.step === i) : GROUP_FIELDS).map((f) => (
                         <div key={f.name} className={f.type === "textarea" ? "sm:col-span-2" : undefined}>
                           <dt className="text-muted">{f.short ?? f.label}</dt>
                           <dd className="whitespace-pre-line break-words font-semibold">{r.answers[f.name] || "—"}</dd>
@@ -189,7 +201,7 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
                   Vérifier auprès de SasPay
                 </button>
               )}
-              {r.status === "paid" && (
+              {r.status === "paid" && isBook(r) && (
                 <label className="flex cursor-pointer items-center gap-2 font-semibold">
                   <input type="checkbox" checked={Boolean(r.delivered)} disabled={busy === r.reference} onChange={(e) => act(r.reference, "delivered", e.target.checked)} className="h-5 w-5 accent-teal-dark" />
                   Livre remis
@@ -198,10 +210,10 @@ export function InscritsTab({ adminFetch }: { adminFetch: AdminFetch }) {
               {r.status === "paid" && (
                 <button
                   type="button"
-                  onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/inscription?ref=${r.reference}`).then(() => setCopied(r.reference))}
+                  onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/${isBook(r) ? "inscription" : "groupe"}?ref=${r.reference}`).then(() => setCopied(r.reference))}
                   className="rounded-full border-2 border-line px-4 py-1.5 font-semibold hover:border-ink"
                 >
-                  {copied === r.reference ? "Lien copié" : "Copier le lien du livre"}
+                  {copied === r.reference ? "Lien copié" : isBook(r) ? "Copier le lien du livre" : "Copier le lien d'accès"}
                 </button>
               )}
             </div>

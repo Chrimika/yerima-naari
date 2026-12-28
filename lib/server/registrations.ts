@@ -1,4 +1,5 @@
 import { db } from "@/lib/server/firebase-admin";
+import type { Lang, Product } from "@/lib/offer";
 import { getCheckout, saspayConfigured } from "@/lib/server/saspay";
 
 /** SERVER ONLY. One document per submitted form: `registrations/{reference}`. */
@@ -9,6 +10,10 @@ export const REFERENCE_RE = /^yeri_[a-z0-9]{6,12}_[a-f0-9]{24}$/;
 export type Registration = {
   reference: string;
   answers: Record<string, string>;
+  /** Absent on the first registrations: see `purchaseOf` in lib/offer. */
+  product?: Product;
+  /** Book versions bought. */
+  langs?: Lang[];
   amount: number;
   currency: string;
   /** "registered": form only, no online payment. */

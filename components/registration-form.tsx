@@ -1,113 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, CircleAlert, Clock, Download, LoaderCircle, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LoaderCircle, Send } from "lucide-react";
+import { FieldBox } from "@/components/field-box";
+import { PaymentReturn } from "@/components/payment-return";
 import { GroupButton } from "@/components/ui";
-import { FIELDS, STEPS, validate, type Field, type Values } from "@/lib/registration";
-import { formatFcfa } from "@/lib/offer";
-import { EBOOK_FILES, PURCHASE_KEY, type EbookLang } from "@/lib/ebook";
-import { THANKS } from "@/lib/fulfulde";
-
-const inputClass =
-  "w-full rounded-2xl border-2 bg-white px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/50 focus:border-teal";
-
-function FieldBox({
-  field,
-  value,
-  error,
-  onChange,
-}: {
-  field: Field;
-  value: string;
-  error?: string;
-  onChange: (v: string) => void;
-}) {
-  const id = `f-${field.name}`;
-  const describe = [field.hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
-  const common = {
-    id,
-    name: field.name,
-    value,
-    required: field.required,
-    "aria-invalid": Boolean(error),
-    "aria-describedby": describe,
-    className: `${inputClass} ${error ? "border-red-600" : "border-line"}`,
-  };
-
-  const label = (
-    <>
-      {field.label}
-      {!field.required && <span className="ml-2 font-normal text-muted">(facultatif)</span>}
-    </>
-  );
-  const messages = (
-    <>
-      {field.hint && (
-        <p id={`${id}-hint`} className="mt-2 text-sm text-muted">
-          {field.hint}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-red-700">
-          <CircleAlert className="h-4 w-4 shrink-0" />
-          {error}
-        </p>
-      )}
-    </>
-  );
-
-  // Choices are shown as buttons: easier to tap than a drop-down list on a phone.
-  if (field.type === "choice") {
-    return (
-      <fieldset data-field aria-describedby={describe}>
-        <legend className="mb-2.5 text-sm font-bold">{label}</legend>
-        <div className="flex flex-wrap gap-2.5">
-          {field.options!.map((o, i) => (
-            <label
-              key={o}
-              className="relative cursor-pointer rounded-full border-2 border-line bg-white px-4 py-2.5 text-sm font-semibold transition-colors hover:border-teal has-checked:border-teal-dark has-checked:bg-teal-dark has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-light"
-            >
-              <input
-                type="radio"
-                id={i === 0 ? id : undefined}
-                name={field.name}
-                value={o}
-                checked={value === o}
-                required={field.required}
-                onChange={() => onChange(o)}
-                className="sr-only"
-              />
-              {o}
-            </label>
-          ))}
-        </div>
-        {messages}
-      </fieldset>
-    );
-  }
-
-  return (
-    <div data-field>
-      <label htmlFor={id} className="mb-2.5 block text-sm font-bold">
-        {label}
-      </label>
-      {field.type === "textarea" ? (
-        <textarea {...common} rows={4} maxLength={field.max} onChange={(e) => onChange(e.target.value)} />
-      ) : (
-        <input
-          {...common}
-          type={field.type}
-          maxLength={field.max}
-          placeholder={field.placeholder}
-          autoComplete={field.autoComplete}
-          onChange={(e) => onChange(e.target.value)}
-        />
-      )}
-      {messages}
-    </div>
-  );
-}
+import { VersionPicker, versionNames } from "@/components/version-picker";
+import { FIELDS, STEPS, validate, type Values } from "@/lib/registration";
+import { bookPrice, formatFcfa, parseLangs, type Lang } from "@/lib/offer";
+import { PURCHASE_KEY } from "@/lib/ebook";
 
 /** Private mode may refuse storage: the purchase link then simply is not remembered. */
 function savedPurchase() {
@@ -118,96 +20,13 @@ function savedPurchase() {
   }
 }
 const noSubscription = () => () => {};
-const DOWNLOAD_LABEL: Record<EbookLang, string> = { fr: "Le livre en français", en: "Le livre en anglais" };
+/** ?versions=2 from the price cards: the matching boxes are ticked on arrival. */
+const PRESETS: Record<string, Lang[]> = { "1": ["fr"], "2": ["fr", "ff"], "3": ["fr", "ff", "en"] };
 
-/** Screen after SasPay: asks our server for the real status until it is settled. */
-function PaymentReturn({ reference }: { reference: string }) {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    let stopped = false;
-    let tries = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const check = async () => {
-      const res = await fetch("/api/payments/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reference }),
-      }).catch(() => null);
-      const data = await res?.json().catch(() => null);
-      if (stopped) return;
-      const next: string = data?.status ?? "error";
-      if ((next === "pending" || next === "error") && ++tries < 20) {
-        setStatus("checking");
-        timer = setTimeout(check, 6000);
-      } else {
-        setStatus(next);
-      }
-    };
-    check();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-    };
-  }, [reference]);
-
-  const screens: Record<string, { icon: React.ReactNode; title: string; text: string }> = {
-    checking: {
-      icon: <LoaderCircle className="h-8 w-8 animate-spin" />,
-      title: "Nous vérifions votre paiement",
-      text: "Cela prend quelques secondes. Laissez cette page ouverte.",
-    },
-    paid: {
-      icon: <Check className="h-8 w-8" />,
-      title: `${THANKS} ! Paiement reçu`,
-      text: "Téléchargez votre livre. Gardez le lien de cette page pour le retrouver. Nous vous écrirons sur WhatsApp pour votre accompagnement offert.",
-    },
-    registered: {
-      icon: <Check className="h-8 w-8" />,
-      title: "Votre inscription est enregistrée",
-      text: "Nous vous écrirons sur WhatsApp pour la suite.",
-    },
-  };
-  const screen = screens[status] ?? {
-    icon: <Clock className="h-8 w-8" />,
-    title: "Paiement non confirmé",
-    text: "Si vous avez été débité, écrivez-nous sur WhatsApp avec l'heure du paiement : nous vérifierons.",
-  };
-
-  return (
-    <div role="status" className="rounded-[2rem] border border-line bg-white p-7 text-center sm:p-10">
-      <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-teal-grad text-white">{screen.icon}</span>
-      <h2 className="mt-6 text-2xl font-bold sm:text-3xl">{screen.title}</h2>
-      <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">{screen.text}</p>
-      {status === "paid" && (
-        <>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            {(Object.keys(EBOOK_FILES) as EbookLang[]).map((lang) => (
-              <a
-                key={lang}
-                href={`/api/ebook?ref=${encodeURIComponent(reference)}&lang=${lang}`}
-                download
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white"
-              >
-                <Download className="h-5 w-5" />
-                {DOWNLOAD_LABEL[lang]}
-              </a>
-            ))}
-          </div>
-          <p className="mx-auto mt-3 max-w-md text-sm text-muted">
-            Le téléchargement ne démarre pas&nbsp;? Ouvrez cette page dans Chrome ou Safari.
-          </p>
-        </>
-      )}
-      <div className="mt-8 flex justify-center">
-        <GroupButton />
-      </div>
-    </div>
-  );
-}
-
-export function RegistrationForm({ price, salesOpen }: { price: number; salesOpen: boolean }) {
-  const reference = useSearchParams().get("ref");
+export function RegistrationForm({ salesOpen }: { salesOpen: boolean }) {
+  const params = useSearchParams();
+  const reference = params.get("ref");
+  const [langs, setLangs] = useState<Lang[]>(() => PRESETS[params.get("versions") ?? ""] ?? parseLangs(["fr"]));
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>({ country: "Cameroun" });
   const [consent, setConsent] = useState(false);
@@ -229,8 +48,7 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
         </span>
         <h2 className="mt-6 text-2xl font-bold sm:text-3xl">Merci, c&apos;est noté !</h2>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
-          Votre inscription est enregistrée. Nous vous écrirons sur WhatsApp pour la suite. En attendant,
-          rejoignez le groupe.
+          Votre inscription est enregistrée. Nous vous écrirons sur WhatsApp pour la suite.
         </p>
         <div className="mt-8 flex justify-center">
           <GroupButton />
@@ -270,9 +88,16 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
     });
   };
 
+  const price = langs.length ? bookPrice(langs.length) : 0;
+  const toVersions = () => document.getElementById("versions")?.scrollIntoView({ block: "start" });
+
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setMessage("");
+    if (!langs.length) {
+      toVersions();
+      return setMessage("Choisissez au moins une version du livre.");
+    }
     const here = validate(values, fields).errors;
     if (Object.keys(here).length) return showErrors(here);
     if (!last) return goTo(step + 1);
@@ -286,7 +111,7 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
     const res = await fetch("/api/inscription", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...values, consent, website, amount: price }),
+      body: JSON.stringify({ ...values, consent, website, versions: langs, amount: price }),
     }).catch(() => null);
     const data = await res?.json().catch(() => null);
 
@@ -307,6 +132,14 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
   };
 
   return (
+    <div className="grid gap-6">
+    <VersionPicker
+      langs={langs}
+      onChange={(next) => {
+        setLangs(next);
+        setMessage("");
+      }}
+    />
     <form
       ref={form}
       onSubmit={submit}
@@ -321,6 +154,15 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
           </a>
         </p>
       )}
+
+      <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-night px-4 py-3 text-sm text-white">
+        <span className="font-semibold">
+          {langs.length ? `${langs.length} version${langs.length > 1 ? "s" : ""} · ${formatFcfa(price)}` : "Aucune version choisie"}
+        </span>
+        <button type="button" onClick={toVersions} className="font-bold text-orange-light underline underline-offset-2">
+          Modifier
+        </button>
+      </p>
 
       <div>
         <p className="text-sm font-bold text-teal-dark">
@@ -387,12 +229,14 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
             {sending ? <LoaderCircle className="animate-spin" /> : last ? <Send /> : <ArrowRight />}
           </span>
           <span>
-            <span className="cta-title">{!last ? "Continuer" : salesOpen ? "Payer mon e-book" : "Envoyer mon inscription"}</span>
+            <span className="cta-title">
+              {!last ? "Continuer" : !salesOpen ? "Envoyer mon inscription" : price ? `Payer ${formatFcfa(price)}` : "Payer"}
+            </span>
             <span className="cta-sub">
               {!last
                 ? `Ensuite : ${STEPS[step + 1].title.toLowerCase()}`
                 : salesOpen
-                  ? `${formatFcfa(price)}, Mobile Money ou carte`
+                  ? `${langs.length ? `${versionNames(langs)} · ` : ""}Mobile Money ou carte`
                   : "Aucun paiement maintenant"}
             </span>
           </span>
@@ -400,5 +244,6 @@ export function RegistrationForm({ price, salesOpen }: { price: number; salesOpe
         </button>
       </div>
     </form>
+    </div>
   );
 }

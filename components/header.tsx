@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { FacebookIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons";
+import { ArrowUpRight, BookOpen, Menu, X } from "lucide-react";
+import { FacebookIcon, TikTokIcon } from "@/components/icons";
 import { Cta, GroupButton } from "@/components/ui";
 import { InstallApp } from "@/components/install-app";
-import { FACEBOOK_URL, TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { FACEBOOK_URL, TIKTOK_HANDLE, TIKTOK_URL } from "@/lib/contact";
 import { NAV } from "@/lib/content";
 import logo from "@/public/brand/logo-horizontal.png";
 import logoLight from "@/public/brand/logo-horizontal-light.png";
@@ -73,15 +73,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <GroupButton size="sm" sub="" className="hidden whitespace-nowrap sm:inline-grid lg:hidden xl:inline-grid" />
+            <Cta href="/inscription" icon={<BookOpen />} size="sm" title="Le livre" className="hidden whitespace-nowrap sm:inline-grid lg:hidden xl:inline-grid" />
             <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Rejoindre le groupe WhatsApp"
-              className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white sm:hidden lg:grid xl:hidden"
+              href="/inscription"
+              aria-label="Prendre le livre"
+              className="grid h-12 w-12 place-items-center rounded-full bg-orange-grad text-white sm:hidden lg:grid xl:hidden"
             >
-              <WhatsAppIcon className="h-5 w-5" />
+              <BookOpen className="h-5 w-5" />
             </a>
             <button
               type="button"
@@ -152,6 +150,7 @@ export function Header() {
           </nav>
 
           <div className="mt-auto grid gap-3 pt-8">
+            <Cta href="/inscription" icon={<BookOpen />} title="Prendre le livre" sub="Groupe WhatsApp offert" className="w-full" />
             <GroupButton tone="paper" className="w-full" />
             <Cta
               href={TIKTOK_URL}

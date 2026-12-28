@@ -7,7 +7,6 @@ import {
   FACEBOOK_URL,
   TIKTOK_HANDLE,
   TIKTOK_URL,
-  WHATSAPP_GROUP_URL,
   WHATSAPP_NUMBER_DISPLAY,
   whatsappUrl,
 } from "@/lib/contact";
@@ -35,7 +34,7 @@ function Invite() {
 export function Footer() {
   const year = new Date().getFullYear();
   const follow = [
-    { href: WHATSAPP_GROUP_URL, label: "Groupe WhatsApp", Icon: WhatsAppIcon },
+    { href: "/groupe", label: "Groupe WhatsApp", Icon: WhatsAppIcon },
     { href: TIKTOK_URL, label: `TikTok ${TIKTOK_HANDLE}`, Icon: TikTokIcon },
     { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
     { href: whatsappUrl(), label: WHATSAPP_NUMBER_DISPLAY, Icon: WhatsAppIcon },
@@ -44,9 +43,7 @@ export function Footer() {
   return (
     <footer id="pied" className="mt-auto overflow-hidden bg-night text-white">
       <a
-        href={WHATSAPP_GROUP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="/groupe"
         aria-label="Rejoignez le mouvement : groupe WhatsApp"
         className="block border-b border-white/10 py-9 transition-colors hover:bg-white/5 sm:py-12"
       >
@@ -89,8 +86,7 @@ export function Footer() {
               <li key={label}>
                 <a
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   className="flex items-center gap-3 rounded-2xl border border-white/12 p-2 pr-4 text-sm font-semibold transition-colors hover:border-orange-light"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10">

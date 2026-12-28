@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { Accompaniment } from "@/components/accompaniment";
-import { PriceTag } from "@/components/price-tag";
+import { PriceLadder } from "@/components/price-ladder";
 import { BookOpen, Check, Clock, CreditCard, Smartphone } from "lucide-react";
 import { EbookCover } from "@/components/ebook-cover";
+import { EBOOK_FILES } from "@/lib/ebook";
 import { Cta, keepHyphens, SectionLabel } from "@/components/ui";
 import { EBOOKS, type Ebook } from "@/lib/content";
 import { STEPS_FF } from "@/lib/fulfulde";
@@ -40,8 +41,13 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         <div aria-hidden className="absolute left-1/2 top-[44%] h-[16rem] w-[16rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/20 sm:h-[21rem] sm:w-[21rem]" />
         <div aria-hidden className="absolute bottom-6 left-1/2 h-10 w-4/5 -translate-x-1/2 rounded-[100%] bg-black/45 blur-xl" />
 
-        <div className="relative -translate-x-6 sm:-translate-x-10">
-          <EbookCover slug={ebook.slug} title={ebook.title} subtitle={ebook.subtitle} image={ebook.cover} />
+        <div className="relative -translate-x-2 sm:-translate-x-4">
+          {/* the two other versions, fanned out behind */}
+          <Image src={EBOOK_FILES.ff.cover} alt={`Couverture en fulfulde : ${EBOOK_FILES.ff.title}`} width={875} height={1240} sizes="10rem" className="absolute -left-14 top-[7%] h-auto w-28 -rotate-[11deg] rounded-md shadow-2xl sm:-left-24 sm:w-40" />
+          <Image src={EBOOK_FILES.en.cover} alt={`Couverture en anglais : ${EBOOK_FILES.en.title}`} width={875} height={1240} sizes="10rem" className="absolute -right-12 top-[2%] h-auto w-28 rotate-[11deg] rounded-md shadow-2xl sm:-right-20 sm:w-40" />
+          <div className="relative">
+            <EbookCover slug={ebook.slug} title={ebook.title} subtitle={ebook.subtitle} image={ebook.cover} />
+          </div>
         </div>
         <ReaderPhone title={ebook.title} />
 
@@ -75,7 +81,7 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
           <li className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2">
             <BookOpen className="h-4 w-4 text-orange-light" />
-            60 pages, en français et en anglais
+            En français, fulfulde ou anglais
           </li>
           <li className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2">
             <Smartphone className="h-4 w-4 text-orange-light" />
@@ -88,11 +94,11 @@ function EbookFeature({ ebook }: { ebook: Ebook }) {
         </ul>
 
         <div className="mt-8 border-t border-white/12 pt-8">
-          <PriceTag />
+          <PriceLadder />
           <Cta
             href="/inscription"
             icon={<BookOpen />}
-            title={soon ? "Je m'inscris" : "Acheter l'e-book"}
+            title={soon ? "Je m'inscris" : "Choisir mes versions"}
             sub="Accompagnement offert"
             className="mt-7 w-full sm:w-auto"
           />

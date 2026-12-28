@@ -4,10 +4,11 @@ import { BookOpen } from "lucide-react";
 import { WovenStrip } from "@/components/art";
 import { Footer } from "@/components/footer";
 import { FacebookIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons";
-import { PriceTag } from "@/components/price-tag";
+import { PriceLadder } from "@/components/price-ladder";
 import { Quotes } from "@/components/quotes";
 import { SubHeader } from "@/components/sub-header";
 import { Cta, GroupButton } from "@/components/ui";
+import { formatFcfa, GROUP_PRICE_FCFA } from "@/lib/offer";
 import { FACEBOOK_URL, TIKTOK_URL, whatsappUrl } from "@/lib/contact";
 import { FATHERS_HOUSE, KEEP_GOING, SLOGAN, STEPS_FF, UI, WHERE_FROM, type Pair } from "@/lib/fulfulde";
 import { PHOTOS, PORTRAIT } from "@/lib/photos";
@@ -59,7 +60,7 @@ export default function FulfuldePage() {
               <p className="mt-5 text-lg text-white/70">{SLOGAN.fr}</p>
               <div className="mt-8 grid gap-4 sm:w-[24rem]">
                 <Cta href="/inscription" icon={<BookOpen />} title={ff(UI.buy.ff)} sub={UI.buy.fr} className="w-full" />
-                <GroupButton tone="glass" title={ff(UI.join.ff)} sub={UI.join.fr} className="w-full" />
+                <GroupButton tone="glass" title={ff(UI.join.ff)} sub={`${UI.join.fr} : ${formatFcfa(GROUP_PRICE_FCFA)}`} className="w-full" />
               </div>
               <p className="mt-5 text-sm text-white/60">
                 Page en fulfulde en cours de relecture.{" "}
@@ -115,10 +116,10 @@ export default function FulfuldePage() {
 
         <section className="grain bg-night py-20 text-white sm:py-28">
           <div className="shell grid items-center gap-10 sm:grid-cols-[14rem_1fr] sm:gap-14">
-            <Image src="/ebook/couverture-fr.jpg" alt={`Couverture du livre « ${SLOGAN.fr} »`} width={875} height={1240} sizes="14rem" className="mx-auto h-auto w-52 rounded-xl shadow-2xl sm:w-full" />
+            <Image src="/ebook/couverture-ff.jpg" alt={`Couverture du livre en fulfulde « ${SLOGAN.ff} »`} width={875} height={1240} sizes="14rem" className="mx-auto h-auto w-52 rounded-xl shadow-2xl sm:w-full" />
             <div>
               <Line text={UI.languages} fr="text-white/60" className="mb-7 font-display text-2xl font-semibold leading-snug" />
-              <PriceTag />
+              <PriceLadder />
               <Cta href="/inscription" icon={<BookOpen />} title={ff(UI.buy.ff)} sub={UI.buy.fr} className="mt-8 w-full sm:w-auto" />
             </div>
           </div>
@@ -128,7 +129,7 @@ export default function FulfuldePage() {
           <div className="shell">
             <Line text={UI.together} fr="text-white/85" className="display-lg font-bold" />
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <GroupButton tone="paper" title={ff(UI.join.ff)} sub={UI.join.fr} className="w-full sm:w-auto" />
+              <GroupButton tone="paper" title={ff(UI.join.ff)} sub={`${UI.join.fr} : ${formatFcfa(GROUP_PRICE_FCFA)}`} className="w-full sm:w-auto" />
               <Cta href={whatsappUrl()} external tone="glass" icon={<WhatsAppIcon />} title={ff(UI.write.ff)} sub={UI.write.fr} className="w-full sm:w-auto" />
               <Cta href={TIKTOK_URL} external tone="glass" icon={<TikTokIcon />} title={ff(UI.tiktok.ff)} sub={UI.tiktok.fr} className="w-full sm:w-auto" />
               <Cta href={FACEBOOK_URL} external tone="glass" icon={<FacebookIcon />} title={ff(UI.facebook.ff)} sub={UI.facebook.fr} className="w-full sm:w-auto" />

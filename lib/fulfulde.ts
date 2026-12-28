@@ -83,7 +83,7 @@ export const UI = {
   write: { ff: "Windan yam ha WhatsApp", fr: "Écrivez-moi sur WhatsApp" }, // book
   tiktok: { ff: "Tokkam boo dow TikTok", fr: "Suivez-moi aussi sur TikTok" }, // book
   facebook: { ff: "Tokkam boo dow Facebook", fr: "Suivez-moi aussi sur Facebook" }, // same sentence as the book's
-  languages: { ff: "Deftere nde ɗo ɗon woodi be faransiire e inngilisiire.", fr: "Le livre en vente est en français et en anglais." }, // book
+  languages: { ff: "Deftere nde ɗo ɗon woodi be faransiire e inngilisiire.", fr: "Ce livre existe aussi en français et en anglais." }, // book
   buy: { ff: "Soodu deftere", fr: "Acheter le livre" }, // written for the site
   join: { ff: "Nastu nder groupe WhatsApp", fr: "Rejoindre le groupe WhatsApp" }, // written for the site
 };

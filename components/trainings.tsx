@@ -89,7 +89,7 @@ export function Trainings() {
         <GroupButton
           className="mt-8 w-full sm:mt-10 sm:w-auto"
           title="Me tenir informé"
-          sub="De l'ouverture, sur WhatsApp"
+          sub="Dans le groupe WhatsApp"
         />
       </div>
     </section>

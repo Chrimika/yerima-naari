@@ -1,6 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { Cta } from "@/components/ui";
-import { ACCOMPAGNEMENT_FULFULDE, ebookPrice, formatFcfa } from "@/lib/offer";
+import { ACCOMPAGNEMENT_FULFULDE, BOOK_FROM_FCFA, formatFcfa } from "@/lib/offer";
 
 const STEPS = [
   { title: "Vous vous inscrivez", text: "Un formulaire court, depuis votre téléphone." },
@@ -27,7 +27,7 @@ export function Accompaniment() {
           tone="paper"
           icon={<BookOpen />}
           title="Je m'inscris"
-          sub={`E-book à ${formatFcfa(ebookPrice())}`}
+          sub={`Livre dès ${formatFcfa(BOOK_FROM_FCFA)}`}
           className="mt-9 w-full sm:w-auto"
         />
       </div>

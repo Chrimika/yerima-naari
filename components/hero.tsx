@@ -7,7 +7,7 @@ import { Cta, GroupButton } from "@/components/ui";
 import { TIKTOK_FOLLOWERS, TIKTOK_HANDLE, TIKTOK_LIKES, TIKTOK_URL } from "@/lib/contact";
 import { PORTRAIT } from "@/lib/photos";
 import { PROMOTER } from "@/lib/site";
-import { ebookPrice, formatFcfa, isPromo, PROMO_END_LABEL } from "@/lib/offer";
+import { BOOK_FROM_FCFA, formatFcfa } from "@/lib/offer";
 
 const delay = (s: number) => ({ "--delay": `${s}s` }) as React.CSSProperties;
 
@@ -65,21 +65,18 @@ export function Hero() {
           </p>
 
           <div className="rise mt-7 flex flex-col sm:mt-9 gap-4 sm:w-[22rem]" style={delay(0.18)}>
-            <GroupButton className="w-full" />
             <Cta
               href="/inscription"
-              tone="glass"
               icon={<BookOpen />}
-              title={`L'e-book à ${formatFcfa(ebookPrice())}`}
-              sub="Accompagnement offert"
+              title="Prendre le livre"
+              sub={`Dès ${formatFcfa(BOOK_FROM_FCFA)}, en 3 langues`}
               className="w-full"
             />
+            <GroupButton tone="glass" className="w-full" />
           </div>
-          {isPromo() && (
-            <p className="rise mt-5 text-sm text-white/70" style={delay(0.22)}>
-              <strong className="font-semibold text-orange-light">Promotion</strong> jusqu&apos;au {PROMO_END_LABEL}.
-            </p>
-          )}
+          <p className="rise mt-5 text-sm text-white/70" style={delay(0.22)}>
+            Avec le livre, <strong className="font-semibold text-orange-light">le groupe est offert</strong>.
+          </p>
 
           <a
             href={TIKTOK_URL}

@@ -1,18 +1,33 @@
 /**
- * The e-book offer: price, promotion and what comes with it.
+ * What is sold and at what price.
  * The server always recomputes the price from here (never from the request).
  */
 
-export const PRICE_PROMO_FCFA = 3000;
-export const PRICE_FCFA = 5000;
+export const LANGS = ["fr", "ff", "en"] as const;
+export type Lang = (typeof LANGS)[number];
 
-/** End of the promotion: 31 January 2027 at midnight, Cameroon time (UTC+1, no daylight saving). */
-export const PROMO_END_ISO = "2027-02-01T00:00:00+01:00";
-export const PROMO_END_LABEL = "31 janvier à minuit";
+/** The book: price for one, two or three versions. */
+export const PACK_PRICES = [3000, 5000, 7000] as const;
+export const BOOK_FROM_FCFA = PACK_PRICES[0];
+export const bookPrice = (versions: number): number => PACK_PRICES[versions - 1];
+
+/** Access to the WhatsApp group alone; included with any book purchase. */
+export const GROUP_PRICE_FCFA = 1000;
+
+export type Product = "book" | "group";
+
+/** The valid versions of a request, each once, in the site's order. */
+export const parseLangs = (input: unknown): Lang[] =>
+  Array.isArray(input) ? LANGS.filter((l) => input.includes(l)) : [];
+
+/** What a registration bought. The first buyers (27 Dec 2026) got the French and English book. */
+export function purchaseOf(r: { product?: Product; langs?: Lang[] }): { product: Product; langs: Lang[] } {
+  if (r.product === "group") return { product: "group", langs: [] };
+  return { product: "book", langs: r.langs ?? ["fr", "en"] };
+}
 
 /**
  * Online payment opens only when this is true AND the SasPay key is configured.
- * Keep false until the e-book exists.
  */
 export const SALES_OPEN = true;
 
@@ -21,10 +36,6 @@ export const SALES_OPEN = true;
  * the block stays hidden while this is empty.
  */
 export const ACCOMPAGNEMENT_FULFULDE = "";
-
-export const isPromo = (now: number = Date.now()) => now < Date.parse(PROMO_END_ISO);
-
-export const ebookPrice = (now: number = Date.now()) => (isPromo(now) ? PRICE_PROMO_FCFA : PRICE_FCFA);
 
 export function formatFcfa(n: number) {
   return `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, "\u00a0")}\u00a0FCFA`;

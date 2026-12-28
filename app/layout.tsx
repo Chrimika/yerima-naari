@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Jost, Montserrat } from "next/font/google";
 import { PROMOTER, SITE_NAME, SITE_URL } from "@/lib/site";
-import { FACEBOOK_URL, TIKTOK_URL, WHATSAPP_GROUP_URL } from "@/lib/contact";
+import { FACEBOOK_URL, TIKTOK_URL } from "@/lib/contact";
 import { Analytics } from "@/components/analytics";
 import "./globals.css";
 
@@ -71,7 +71,7 @@ const jsonLd = {
   url: SITE_URL,
   description,
   logo: `${SITE_URL}/brand/logo-vertical.png`,
-  sameAs: [TIKTOK_URL, FACEBOOK_URL, WHATSAPP_GROUP_URL],
+  sameAs: [TIKTOK_URL, FACEBOOK_URL],
   founder: { "@type": "Person", name: PROMOTER, alternateName: SITE_NAME, image: `${SITE_URL}/photos/yerima.jpg` },
   areaServed: "Grand Nord Cameroun",
   knowsLanguage: ["fr", "ff"],

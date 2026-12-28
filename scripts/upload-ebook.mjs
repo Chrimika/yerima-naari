@@ -5,8 +5,8 @@ import { cert, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
 const [lang, path] = process.argv.slice(2);
-if (!["fr", "en"].includes(lang) || !path) {
-  console.error("Usage: upload-ebook.mjs fr|en <file.pdf>");
+if (!["fr", "ff", "en"].includes(lang) || !path) {
+  console.error("Usage: upload-ebook.mjs fr|ff|en <file.pdf>");
   process.exit(1);
 }
 const file = readFileSync(path);

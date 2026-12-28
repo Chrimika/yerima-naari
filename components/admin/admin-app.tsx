@@ -6,6 +6,7 @@ import { LogOut } from "lucide-react";
 import { InscritsTab } from "@/components/admin/inscrits-tab";
 import { VisitesTab } from "@/components/admin/visites-tab";
 import { RetraitsTab } from "@/components/admin/retraits-tab";
+import { GroupeTab } from "@/components/admin/groupe-tab";
 import { Chip, type AdminFetch } from "@/components/admin/ui";
 import { clientAuth, firebaseReady, googleProvider } from "@/lib/firebase-client";
 import { ADMIN_DEVICE_KEY } from "@/lib/analytics";
@@ -38,7 +39,7 @@ function signInMessage(error: unknown) {
 export function AdminApp() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [access, setAccess] = useState<{ uid: string; ok: boolean; error?: string } | null>(null);
-  const [tab, setTab] = useState<"inscrits" | "visites" | "retraits">("inscrits");
+  const [tab, setTab] = useState<"inscrits" | "visites" | "retraits" | "groupe">("inscrits");
   /** Withdrawal requests waiting, shown on the tab. */
   const [waiting, setWaiting] = useState(0);
   const [signInError, setSignInError] = useState("");
@@ -130,11 +131,13 @@ export function AdminApp() {
           Retraits
           {waiting > 0 && <span className="ml-2 rounded-full bg-orange-light px-2 py-0.5 text-xs text-white">{waiting}</span>}
         </Chip>
+        <Chip active={tab === "groupe"} onClick={() => setTab("groupe")}>Groupe</Chip>
         <span className="ml-auto">{logout}</span>
       </div>
       {tab === "inscrits" && <InscritsTab adminFetch={adminFetch} />}
       {tab === "visites" && <VisitesTab adminFetch={adminFetch} />}
       {tab === "retraits" && <RetraitsTab adminFetch={adminFetch} onPending={setWaiting} />}
+      {tab === "groupe" && <GroupeTab adminFetch={adminFetch} />}
     </div>
   );
 }

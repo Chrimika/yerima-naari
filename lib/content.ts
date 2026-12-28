@@ -113,20 +113,24 @@ export const TRAININGS: Training[] = [
 
 export const FAQ = [
   {
-    q: "Le groupe WhatsApp est-il gratuit ?",
-    a: "Oui. Il suffit d'ouvrir le lien et d'appuyer sur « Rejoindre le groupe ».",
+    q: "Combien coûte le livre ?",
+    a: "3 000 FCFA pour une version, 5 000 FCFA pour deux, 7 000 FCFA pour les trois. Vous choisissez les langues : français, fulfulde, anglais.",
   },
   {
-    q: "Qu'y a-t-il dans le livre ?",
-    a: "60 pages en six étapes et dix chapitres, avec un exercice par chapitre, un cahier et un plan de trente jours. Il est en français et en anglais.",
+    q: "Qu'y a-t-il dans le livre ?",
+    a: "Six étapes et dix chapitres, avec un exercice par chapitre, un cahier et un plan de trente jours. 60 pages en français et en anglais, 44 pages en fulfulde.",
   },
   {
-    q: "Que comprend l'achat de l'e-book ?",
-    a: "L'e-book et un accompagnement offert : vous ne payez rien de plus pour être accompagné.",
+    q: "Que comprend l'achat du livre ?",
+    a: "Les versions choisies en PDF, l'accompagnement offert et l'accès au groupe WhatsApp : vous ne payez rien de plus.",
   },
   {
-    q: "Comment payer et recevoir le livre ?",
-    a: "Remplissez le formulaire, puis payez par Mobile Money ou par carte bancaire. Dès que le paiement est confirmé, vous téléchargez le livre en PDF.",
+    q: "Le groupe WhatsApp est-il gratuit ?",
+    a: "L'accès coûte 1 000 FCFA, payés une seule fois, pour réunir des personnes vraiment motivées. Il est offert quand vous achetez le livre.",
+  },
+  {
+    q: "Comment payer et recevoir ?",
+    a: "Remplissez le formulaire, puis payez par Mobile Money ou par carte bancaire. Dès que le paiement est confirmé, vous téléchargez le livre ou vous recevez le lien du groupe.",
   },
   {
     q: "Qui porte le projet Yérima Na'ari ?",

@@ -6,19 +6,20 @@ import { InstallApp } from "@/components/install-app";
 import { Cta, GroupButton } from "@/components/ui";
 import { FACEBOOK_URL, TIKTOK_FOLLOWERS, TIKTOK_URL } from "@/lib/contact";
 import { UI } from "@/lib/fulfulde";
-import qr from "@/public/brand/qr-whatsapp.svg";
+import { formatFcfa, GROUP_PRICE_FCFA } from "@/lib/offer";
+import qr from "@/public/brand/qr-groupe.svg";
 
 /** Illustration of what arrives in the group (not real messages: marked "Aperçu"). */
 const PREVIEW = [
   "Bienvenue 👋 Ici, on apprend ensemble, en Fulfulde.",
-  "📘 Le livre « Quitte la pauvreté, deviens quelqu'un qui possède » est disponible sur le site.",
+  "📘 Le livre « Quitte la pauvreté, deviens quelqu'un qui possède » est disponible en trois langues.",
   "🎓 L'ouverture des formations sera annoncée dans ce groupe.",
 ];
 
 const STEPS = [
-  { title: "Appuyez sur « Rejoindre »", text: "WhatsApp s'ouvre tout seul sur votre téléphone." },
-  { title: "Confirmez dans WhatsApp", text: "Appuyez sur « Rejoindre le groupe », c'est gratuit." },
-  { title: "Recevez les nouveautés", text: "Conseils, e-books et formations, en premier." },
+  { title: "Laissez vos coordonnées", text: "Cinq réponses, depuis votre téléphone." },
+  { title: `Payez ${formatFcfa(GROUP_PRICE_FCFA)}`, text: "Mobile Money ou carte, une seule fois. Offert avec le livre." },
+  { title: "Entrez dans le groupe", text: "Le lien s'affiche dès que le paiement est confirmé." },
 ];
 
 function ChatPhone() {
@@ -78,7 +79,8 @@ export function Community() {
             </p>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90">
               Déjà <strong className="text-white">{TIKTOK_FOLLOWERS} personnes</strong> suivent Yérima
-              Na&apos;ari sur TikTok. Sur WhatsApp, vous recevez tout en premier.
+              Na&apos;ari sur TikTok. Sur WhatsApp, vous recevez tout en premier. L&apos;accès au groupe coûte{" "}
+              <strong className="text-white">{formatFcfa(GROUP_PRICE_FCFA)}</strong>, pour réunir des personnes vraiment motivées.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -99,7 +101,7 @@ export function Community() {
             {/* On a computer, the phone camera is the quickest way in. */}
             <div className="mt-10 hidden items-center gap-5 md:flex">
               <span className="rounded-2xl bg-white p-2.5">
-                <Image src={qr} alt="Code QR du groupe WhatsApp" unoptimized className="h-28 w-28" />
+                <Image src={qr} alt="Code QR de la page du groupe" unoptimized className="h-28 w-28" />
               </span>
               <p className="max-w-[14rem] text-sm leading-relaxed text-white/85">
                 <strong className="block font-display text-lg text-white">Sur ordinateur&nbsp;?</strong>

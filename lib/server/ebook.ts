@@ -1,5 +1,5 @@
 import { db } from "@/lib/server/firebase-admin";
-import type { EbookLang } from "@/lib/ebook";
+import type { Lang } from "@/lib/offer";
 
 /**
  * SERVER ONLY. This repository is public, so the book is not in it: it is kept in
@@ -7,7 +7,7 @@ import type { EbookLang } from "@/lib/ebook";
  * `ebooks/{lang}` says how many parts; `ebooks/{lang}_{n}` holds the bytes.
  * Upload with `scripts/upload-ebook.mjs`.
  */
-export async function readEbook(lang: EbookLang): Promise<Buffer | null> {
+export async function readEbook(lang: Lang): Promise<Buffer | null> {
   const books = db().collection("ebooks");
   const meta = (await books.doc(lang).get()).data() as { parts: number; size: number } | undefined;
   if (!meta?.parts) return null;

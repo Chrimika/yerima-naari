@@ -204,6 +204,9 @@ export const FIELDS: Field[] = [
 
 export type Values = Record<string, string>;
 
+/** The short form to join the group alone. */
+export const GROUP_FIELDS = FIELDS.filter((f) => ["firstName", "lastName", "whatsapp", "email", "city"].includes(f.name));
+
 export const fullName = (a: Values) => [a.firstName, a.lastName].filter(Boolean).join(" ");
 
 const EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/;

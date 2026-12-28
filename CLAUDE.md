@@ -21,7 +21,9 @@ But : sensibiliser le Grand Nord Cameroun (éveil des consciences, éducation fi
 ## Règles
 - Liens WhatsApp / TikTok : toujours via `lib/contact.ts`, jamais en dur.
 - Textes modifiables (menu, changements d'état d'esprit, 5 piliers, e-books, formations, FAQ) : `lib/content.ts`.
-- Lien du groupe changé ? Relancer `python3 scripts/qr.py` (code QR de la section « La communauté »).
+- Offres (`lib/offer.ts`) : livre 1 / 2 / 3 versions (fr, ff, en) = 3 000 / 5 000 / 7 000 FCFA ; accès au groupe seul = 1 000 FCFA, offert avec le livre.
+- Le lien du groupe WhatsApp ne doit **jamais** être dans le dépôt ni dans une page : il est dans Firestore `settings/group`, modifiable dans /admin, donné par `/api/payments/verify` après paiement.
+- Le code QR de la section « La communauté » ouvre `/groupe` (`python3 scripts/qr.py`).
 - N'inventer aucun chiffre ni titre. Les stats TikTok se mettent à jour à la main, avec la date.
 - On vouvoie le visiteur.
 - Next 16 : lire `node_modules/next/dist/docs/` avant d'écrire du code Next (`proxy.ts`, params `await`).
