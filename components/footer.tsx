@@ -115,6 +115,10 @@ export function Footer() {
           <a href="/confidentialite" className="underline underline-offset-2 hover:text-orange-light">
             Confidentialité
           </a>
+          {" · "}
+          <a href="/admin" rel="nofollow" className="underline underline-offset-2 hover:text-orange-light">
+            Se connecter
+          </a>
         </p>
         <p>
           Un projet porté par <span className="font-semibold text-white/85">{PROMOTER}</span>
